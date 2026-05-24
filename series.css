@@ -1,0 +1,206 @@
+.series-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-top: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Background Glows */
+.series-bg-glow {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.glow-orange {
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(255, 123, 0, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: floatGlow 15s infinite alternate;
+}
+
+.glow-blue {
+    position: absolute;
+    bottom: -10%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(0, 166, 255, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: floatGlow 20s infinite alternate-reverse;
+}
+
+@keyframes floatGlow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 30px) scale(1.1); }
+}
+
+.page-title {
+    font-size: 64px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .page-title {
+    color: #000000 !important;
+}
+
+.page-title .highlight {
+    color: var(--accent-color);
+    text-shadow: 0 4px 0 #b38c00;
+}
+
+.page-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-weight: 700;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+[data-theme="light"] .page-subtitle {
+    color: #333333;
+}
+
+/* Series Grid */
+.series-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 80px;
+}
+
+/* Card Styling */
+.anime-card {
+    background: var(--surface-color);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 0 var(--border-color), 0 20px 40px rgba(0,0,0,0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.anime-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 0 var(--accent-color), 0 30px 60px rgba(0,0,0,0.4);
+    border-color: rgba(255, 200, 0, 0.3);
+}
+
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #000;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.anime-card:hover .card-image-wrapper img {
+    transform: scale(1.1);
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.anime-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.btn-analyze {
+    background: var(--accent-color);
+    color: #131f24;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #b38c00;
+    transition: all 0.1s ease;
+}
+
+.btn-analyze:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b38c00;
+}
+
+.card-content {
+    padding: 20px;
+    text-align: right; /* Since labels are in Arabic */
+    direction: rtl;
+}
+
+.anime-name {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.anime-meta {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    color: var(--text-secondary);
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.meta-item {
+    background: var(--bg-color);
+    padding: 4px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .series-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .series-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-title {
+        font-size: 42px;
+    }
+}

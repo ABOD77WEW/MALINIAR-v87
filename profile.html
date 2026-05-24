@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maliniar - Identity Forge v2.1</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800;900&family=Orbitron:wght@400;900&family=Permanent+Marker&family=Unbounded:wght@400;900&family=Righteous&family=Nosifer&family=Faster+One&family=Pirata+One&family=Monoton&family=Creepster&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    
+    <style>
+        :root {
+            --forge-primary: #FF7B00;
+            --forge-secondary: #FF4500;
+            --accent-glow: rgba(255, 123, 0, 0.3);
+        }
+
+        body {
+            background: var(--forge-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .glow-1 { position: absolute; top: -10%; left: -10%; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(255,123,0,0.1) 0%, transparent 70%); border-radius: 50%; animation: float 15s infinite alternate; }
+        .glow-2 { position: absolute; bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(35,165,89,0.08) 0%, transparent 70%); border-radius: 50%; animation: float 20s infinite alternate-reverse; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 2000;
+            background: var(--surface-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 10px 0;
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 22px;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, var(--text-primary), var(--forge-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .forge-workspace {
+            display: flex;
+            flex: 1;
+            padding: 140px 50px 30px;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .controls-panel {
+            flex: 1.2;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 35px;
+            max-height: calc(100vh - 160px);
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .controls-panel::-webkit-scrollbar { display: none; }
+
+        .section-title {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 12px;
+            color: var(--forge-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title::after { content: ''; height: 1px; flex: 1; background: var(--glass-border); }
+
+        .input-box { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        .input-box label { font-size: 12px; font-weight: 800; color: #888; text-transform: uppercase; }
+        .input-box input, .input-box textarea {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        .input-box input:focus { border-color: var(--forge-primary); background: rgba(0,0,0,0.3); outline: none; }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .avatar-opt {
+            width: 100%; aspect-ratio: 1; border-radius: 16px; cursor: pointer;
+            border: 3px solid transparent; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            object-fit: cover; background: #111;
+        }
+        .avatar-opt.selected { border-color: var(--forge-primary); transform: scale(1.1); box-shadow: 0 0 15px var(--accent-glow); }
+
+        .banner-opt { height: 35px; border-radius: 8px; cursor: pointer; border: 2px solid transparent; transition: 0.3s; }
+        .banner-opt.selected { border-color: var(--text-primary); transform: translateY(-2px); }
+
+        .font-opt {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+            padding: 10px; border-radius: 10px; cursor: pointer; text-align: center; font-size: 13px; transition: 0.3s;
+        }
+        .font-opt.selected { background: var(--forge-primary); color: #000; font-weight: 900; }
+
+        .preview-panel {
+            flex: 0.8; display: flex; flex-direction: column; justify-content: center; align-items: center; position: sticky; top: 40px;
+        }
+
+        .real-card {
+            width: 100%; max-width: 340px; background: #151a21; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card-banner { height: 100px; background: #FF7B00; }
+        .card-profile { padding: 0 15px; margin-top: -40px; }
+        .card-avatar { width: 80px; height: 80px; border-radius: 50%; border: 6px solid #151a21; background: #000; margin-bottom: 12px; object-fit: cover; }
+        .card-name { font-size: 22px; font-weight: 900; margin: 0; }
+        .card-tag { color: #b9bbbe; font-size: 13px; margin-top: 2px; }
+        
+        .card-bio-wrap { background: #090b0e; margin: 15px 0; padding: 12px; border-radius: 12px; min-height: 70px; }
+        .card-bio-title { font-size: 9px; text-transform: uppercase; color: #8e9297; font-weight: 900; letter-spacing: 1px; margin-bottom: 5px; }
+        .card-bio { font-size: 12px; line-height: 1.5; color: #dcddde; }
+
+        .forge-button {
+            margin-top: 20px; width: 100%; padding: 18px; border-radius: 16px; border: none;
+            background: linear-gradient(135deg, var(--forge-primary), var(--forge-secondary));
+            color: #fff; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 900;
+            cursor: pointer; box-shadow: 0 10px 20px var(--accent-glow); transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 10px; text-transform: uppercase;
+        }
+        .forge-button:hover { transform: translateY(-3px); box-shadow: 0 15px 30px var(--accent-glow); }
+
+        #success-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 9999; display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+        }
+        .loader-ring { width: 60px; height: 60px; border: 4px solid rgba(255,123,0,0.1); border-top: 4px solid var(--forge-primary); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 900px) {
+            .forge-workspace { flex-direction: column; padding: 20px; }
+            .preview-panel { order: -1; position: static; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+    </div>
+
+    <header>
+        <div class="nav-wrapper">
+            <div class="logo-container">
+                <a href="index.html"><img src="images/logo.png" alt="Maliniar Logo" id="main-logo"></a>
+            </div>
+            <nav class="top-nav">
+                <!-- Home -->
+                <div class="nav-item" data-tab="home">
+                    <a href="index.html" style="text-decoration: none; color: inherit;"><span>Home</span></a>
+                </div>
+                <!-- Anime & Manga -->
+                <div class="nav-item" data-tab="series">
+                    <a href="series.html" style="text-decoration: none; color: inherit;"><span>Anime & Manga</span></a>
+                </div>
+                <!-- Characters -->
+                <div class="nav-item" data-tab="characters">
+                    <span>Characters</span>
+                </div>
+                <!-- Profile -->
+                <div class="nav-item active" data-tab="profile">
+                    <a href="profile.html" style="text-decoration: none; color: inherit;"><span>Profile</span></a>
+                </div>
+            </nav>
+        </div>
+
+        <div class="header-actions" style="display: flex; align-items: center; gap: 16px;">
+            <div class="auth-buttons-container" id="header-auth-buttons" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;">
+                <a href="register.html" class="nav-item-btn" style="text-decoration: none; background: linear-gradient(145deg, #FF7B00, #FF4500); color: #fff; box-shadow: 0 4px 0 #CC3700; padding: 6px 12px; display: flex; gap: 6px; font-size: 12px; border-radius: 12px; justify-content: center; align-items: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                        <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <span>Sign Up</span>
+                </a>
+                <a href="login.html" class="nav-item-btn" style="text-decoration: none; background: linear-gradient(145deg, #FF3B30, #C0392B); color: #fff; box-shadow: 0 4px 0 #922B21; padding: 6px 12px; display: flex; gap: 6px; font-size: 12px; border-radius: 12px; justify-content: center; align-items: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                        <path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/>
+                    </svg>
+                    <span>Login</span>
+                </a>
+            </div>
+
+            <label class="switch" id="theme-switch">
+                <input id="checkbox" type="checkbox" />
+                <span class="slider">
+                    <div class="star star_1"></div>
+                    <div class="star star_2"></div>
+                    <div class="star star_3"></div>
+                    <svg viewBox="0 0 16 16" class="cloud_1 cloud">
+                        <path
+                            transform="matrix(.77976 0 0 .78395-299.99-418.63)"
+                            fill="#fff"
+                            d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925"
+                        ></path>
+                    </svg>
+                </span>
+            </label>
+        </div>
+    </header>
+
+    <div class="forge-workspace">
+        <div class="controls-panel">
+            <div class="section-title">01. Identity Matrix</div>
+            
+            <div class="input-box">
+                <label>Avatar Core</label>
+                <div class="options-grid" id="avatar-grid">
+                    <label class="upload-btn" title="Upload Custom" style="background: rgba(255,255,255,0.05); border: 2px dashed rgba(255,255,255,0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                        <input type="file" id="custom-avatar-upload" accept="image/*" style="display: none;" onchange="handleFileUpload(event)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label>Banner Energy Core</label>
+                <div class="banner-forge-container" style="
+                    background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.08); 
+                    border-radius: 30px; padding: 25px; display: flex; align-items: center; gap: 20px;
+                    box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.02);
+                    position: relative; overflow: hidden;
+                ">
+                    <!-- Tech Accents -->
+                    <div style="position: absolute; top: 0; left: 0; width: 40px; height: 1px; background: var(--forge-primary); box-shadow: 0 0 10px var(--forge-primary);"></div>
+                    <div style="position: absolute; bottom: 0; right: 0; width: 40px; height: 1px; background: var(--forge-primary); box-shadow: 0 0 10px var(--forge-primary);"></div>
+
+                    <div class="color-gallery" id="banner-grid" style="
+                        display: flex; gap: 20px; overflow-x: auto; padding: 15px 25px; 
+                        scrollbar-width: none; flex: 1; mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+                    ">
+                        <!-- Energy Orbs injected by JS -->
+                    </div>
+                    
+                    <div class="prism-hud-trigger" style="position: relative; flex-shrink: 0; border-left: 1px solid rgba(255,255,255,0.05); padding-left: 20px;">
+                        <label for="banner-color-input" class="magic-star-btn" title="Open Spectrum Prism" style="
+                            width: 60px; height: 60px; border-radius: 18px; 
+                            background: conic-gradient(from 45deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+                            display: flex; align-items: center; justify-content: center; cursor: pointer;
+                            box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+                            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                            border: 2px solid rgba(255,255,255,0.1); transform: rotate(45deg);
+                        ">
+                            <input type="color" id="banner-color-input" style="opacity: 0; position: absolute; width: 0; height: 0;" oninput="setCustomBanner(this.value)">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" style="transform: rotate(-45deg); filter: drop-shadow(0 0 8px rgba(0,0,0,0.5));">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/>
+                            </svg>
+                        </label>
+                    </div>
+                </div>
+                <!-- Mini Hex Input HUD -->
+                <div id="hex-hud" style="
+                    margin-top: 15px; display: flex; align-items: center; gap: 10px; 
+                    background: rgba(0,0,0,0.4); padding: 10px 18px; border-radius: 15px;
+                    border: 1px solid var(--glass-border); width: fit-content;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                ">
+                    <span style="font-size: 9px; font-weight: 900; color: #555; letter-spacing: 2px; text-transform: uppercase;">Channel Code:</span>
+                    <input type="text" id="banner-hex-text" value="#FF0080" style="
+                        background: none; border: none; color: var(--forge-primary); font-family: 'Orbitron', monospace; 
+                        font-size: 13px; font-weight: 900; width: 90px; outline: none; letter-spacing: 1px;
+                    " oninput="setCustomBanner(this.value)">
+                </div>
+            </div>
+
+            <style>
+                .energy-orb {
+                    min-width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+                    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+                    border: none; position: relative; flex-shrink: 0;
+                    background-clip: padding-box; overflow: hidden;
+                    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                }
+                .energy-orb:hover { transform: scale(1.15) translateY(-5px); }
+                .energy-orb.selected { 
+                    transform: scale(1.2); 
+                    box-shadow: 0 0 25px currentColor; 
+                    outline: 2px solid #fff; outline-offset: 2px;
+                }
+                .energy-orb::after {
+                    content: ''; position: absolute; top: 10%; left: 15%; width: 40%; height: 25%;
+                    background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent); 
+                    border-radius: 50%; filter: blur(1px);
+                }
+                .color-gallery::-webkit-scrollbar { display: none; }
+                .magic-star-btn:hover { transform: rotate(225deg) scale(1.1); }
+            </style>
+
+            <div class="section-title">02. Data Integration</div>
+            <div class="input-box">
+                <label>Public Alias</label>
+                <input type="text" id="full_name" placeholder="Enter name..." oninput="updatePreview()">
+            </div>
+
+            <div class="input-box">
+                <label>Identify Font Matrix</label>
+                <div id="font-grid" class="options-grid" style="
+                    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px;
+                    padding: 10px 0;
+                ">
+                    <!-- Custom Font Cards injected by JS -->
+                </div>
+            </div>
+
+            <style>
+                .font-opt {
+                    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+                    padding: 20px 15px; border-radius: 18px; text-align: center; cursor: pointer;
+                    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                    color: rgba(255,255,255,0.5); font-size: 14px; position: relative; overflow: hidden;
+                }
+                .font-opt:hover { 
+                    background: rgba(255,255,255,0.06); transform: translateY(-5px); 
+                    color: #fff; border-color: rgba(255,255,255,0.2);
+                }
+                .font-opt.selected {
+                    background: rgba(255, 123, 0, 0.1); border-color: var(--forge-primary);
+                    color: var(--forge-primary); box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+                }
+                .font-opt.selected::after {
+                    content: 'SELECTED'; position: absolute; top: 5px; right: 8px;
+                    font-size: 7px; font-weight: 900; letter-spacing: 1px; opacity: 0.8;
+                }
+            </style>
+
+            <!-- Font Effects Section -->
+            <div class="input-box">
+                <label>Font Aura Effects</label>
+                <div class="fx-gallery" id="font-fx-grid" style="
+                    display: flex; gap: 15px; overflow-x: auto; padding: 15px 5px; scrollbar-width: none;
+                ">
+                    <div class="fx-chip active" data-fx="none" onclick="setFontFX('none', this)">Normal</div>
+                    <div class="fx-chip" data-fx="glow" onclick="setFontFX('glow', this)">Neon Glow</div>
+                    <div class="fx-chip" data-fx="reflect" onclick="setFontFX('reflect', this)">Reflection</div>
+                    <div class="fx-chip" data-fx="pulse" onclick="setFontFX('pulse', this)">Pulse Aura</div>
+                    <div class="fx-chip" data-fx="gradient" onclick="setFontFX('gradient', this)">Hologram</div>
+                </div>
+            </div>
+
+            <style>
+                .fx-chip {
+                    padding: 10px 20px; background: rgba(255,255,255,0.05); border-radius: 12px;
+                    border: 1px solid rgba(255,255,255,0.1); cursor: pointer; white-space: nowrap;
+                    font-size: 12px; font-weight: 800; color: #888; transition: 0.3s;
+                }
+                .fx-chip:hover { background: rgba(255,255,255,0.1); color: #fff; }
+                .fx-chip.active { 
+                    background: var(--forge-primary); color: #000; 
+                    box-shadow: 0 0 15px var(--forge-primary); border-color: transparent;
+                }
+                .fx-gallery::-webkit-scrollbar { display: none; }
+
+                /* Text FX Animations - Fixed Alignment */
+                .fx-glow { 
+                    text-shadow: 0 0 10px var(--forge-primary), 0 0 20px var(--forge-primary); 
+                }
+                .fx-reflect { 
+                    -webkit-box-reflect: below -15px linear-gradient(transparent, rgba(255,255,255,0.1));
+                    margin-bottom: 20px; /* Space for reflection */
+                }
+                .fx-pulse { animation: auraPulse 2s infinite ease-in-out; }
+                @keyframes auraPulse {
+                    0%, 100% { text-shadow: 0 0 5px var(--forge-primary); filter: brightness(1); }
+                    50% { text-shadow: 0 0 30px var(--forge-primary); filter: brightness(1.5); }
+                }
+                .fx-gradient {
+                    background: linear-gradient(90deg, #FF0080, #FF8C00, #00F260, #0575E6, #FF0080);
+                    background-size: 400%;
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    animation: flowGradient 6s linear infinite;
+                    display: inline-block;
+                    vertical-align: middle;
+                    line-height: 1.2;
+                    text-align: center;
+                }
+            </style>
+
+            <div class="input-box">
+                <label>Bio Log</label>
+                <textarea id="bio" rows="3" placeholder="Initialize bio data..." oninput="updatePreview()"></textarea>
+            </div>
+
+            <button type="button" class="forge-button" onclick="finalizeForge(event)">
+                <span>Forge Identity</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+        </div>
+
+        <div class="preview-panel">
+            <div class="real-card">
+                <div class="card-banner" id="preview-banner"></div>
+                <div class="card-profile">
+                    <img src="images/luffy.png" id="preview-avatar" class="card-avatar">
+                    <h1 class="card-name" id="preview-name">New User</h1>
+                    <div class="card-tag" id="preview-username">@username</div>
+                    
+                    <div class="card-bio-wrap">
+                        <div class="card-bio-title">System Memo</div>
+                        <div class="card-bio" id="preview-bio">No data found.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Cropper Modal -->
+    <div id="cropper-modal" style="
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.95); z-index: 10000; display: none;
+        flex-direction: column; align-items: center; justify-content: center;
+        backdrop-filter: blur(20px);
+    ">
+        <div class="cropper-container" style="
+            width: 90%; max-width: 500px; background: #111; border-radius: 30px;
+            padding: 30px; border: 1px solid var(--glass-border); position: relative;
+        ">
+            <h3 style="font-family: 'Unbounded', sans-serif; font-size: 14px; margin-top: 0; color: var(--forge-primary); text-transform: uppercase;">Calibrate Avatar</h3>
+            
+            <div id="crop-area" style="
+                width: 100%; aspect-ratio: 1; background: #000; border-radius: 20px;
+                overflow: hidden; position: relative; cursor: move; touch-action: none;
+            ">
+                <img id="crop-image" style="position: absolute; pointer-events: none; user-select: none;">
+                <!-- Circular Mask -->
+                <div style="
+                    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                    box-shadow: 0 0 0 1000px rgba(0,0,0,0.6); border-radius: 50%;
+                    border: 2px solid var(--forge-primary); pointer-events: none;
+                    box-sizing: border-box;
+                "></div>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <label style="font-size: 10px; font-weight: 900; color: #666; text-transform: uppercase;">Zoom Level</label>
+                <input type="range" id="crop-zoom" min="0.1" max="3" step="0.01" value="1" style="width: 100%; margin-top: 10px; accent-color: var(--forge-primary);">
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button onclick="closeCropper()" style="flex: 1; padding: 15px; border-radius: 12px; border: 1px solid #333; background: none; color: #888; font-weight: 800; cursor: pointer;">CANCEL</button>
+                <button onclick="applyCrop()" style="flex: 2; padding: 15px; border-radius: 12px; border: none; background: var(--forge-primary); color: #000; font-weight: 900; cursor: pointer;">APPLY CROP</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-overlay">
+        <div class="loader-ring"></div>
+        <h2 style="font-family: 'Unbounded', sans-serif; margin-top: 25px; color: var(--forge-primary); letter-spacing: 1px;">INITIALIZING...</h2>
+    </div>
+
+    <!-- Hidden form for compatibility with auth.js if needed -->
+    <form id="profile-form" style="display: none;"></form>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const avatars = [
+            'images/luffy.png', 'images/zoro.png', 'images/sanji.png', 'images/shanks.png',
+            'images/guts.png', 'images/grifth.png', 'images/subaru.png', 'images/Emilia.png',
+            'images/IMU.png', 'images/kaska.png', 'images/rem&ram.png'
+        ];
+        const banners = [
+            'linear-gradient(135deg, #FF0080, #FF8C00)', // Inferno Flare
+            'linear-gradient(135deg, #8E2DE2, #4A00E0)', // Aurora Night
+            'linear-gradient(135deg, #00F260, #0575E6)', // Neon Pulse
+            'linear-gradient(135deg, #4facfe, #00f2fe)', // Cosmic Dust
+            'linear-gradient(135deg, #232526, #414345)', // Midnight Steel (Replacing Gold for better contrast)
+            'linear-gradient(135deg, #FDBB2D, #22C1C3)', // Sunset Mirage
+            'linear-gradient(135deg, #00d2ff, #3a7bd5)', // Electric Frost
+            'linear-gradient(135deg, #870000, #190a05)'  // Dragon Breath
+        ];
+        const fonts = [
+            { name: 'Cyber Tech', family: 'Orbitron' },
+            { name: 'Blood Drip', family: 'Nosifer' },
+            { name: 'Sonic Speed', family: 'Faster One' },
+            { name: 'Dark Gothic', family: 'Pirata One' },
+            { name: 'Retro Neon', family: 'Monoton' },
+            { name: 'Horror Night', family: 'Creepster' },
+            { name: 'Street Brush', family: 'Permanent Marker' },
+            { name: 'Modern Unbounded', family: 'Unbounded' }
+        ];
+
+        let activeFontFX = 'none';
+
+        function setFontFX(fx, el) {
+            activeFontFX = fx;
+            document.querySelectorAll('.fx-chip').forEach(c => c.classList.remove('active'));
+            if(el) el.classList.add('active');
+            updatePreview();
+        }
+
+        let state = {
+            avatar: 'images/luffy.png',
+            banner: 'linear-gradient(135deg, #FF0080, #FF8C00)',
+            font: 'Nunito'
+        };
+
+        async function init() {
+            // 1. Initial UI Render (Grids)
+            const aGrid = document.getElementById('avatar-grid');
+            aGrid.innerHTML = `
+                <label class="avatar-opt upload-trigger" title="Upload Custom" style="display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed rgba(255,255,255,0.2);">
+                    <input type="file" id="custom-avatar-upload" accept="image/*" style="display: none;" onchange="handleFileUpload(event)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                    <span style="font-size: 8px; font-weight: 900; margin-top: 4px;">UPLOAD</span>
+                </label>
+            `;
+
+            avatars.forEach(src => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.className = 'avatar-opt';
+                img.onclick = () => selectAvatar(src, img);
+                aGrid.appendChild(img);
+            });
+
+            const bGrid = document.getElementById('banner-grid');
+            bGrid.innerHTML = ''; // Clear
+            banners.forEach((color, index) => {
+                const div = document.createElement('div');
+                div.className = 'energy-orb';
+                div.style.background = color;
+                let glowColor = color.includes('#') ? color.match(/#[a-fA-F0-9]{3,6}/)[0] : '#fff';
+                div.style.color = glowColor;
+                div.onclick = () => selectBanner(color, div);
+                bGrid.appendChild(div);
+            });
+
+            const fGrid = document.getElementById('font-grid');
+            fGrid.innerHTML = ''; // Clear
+            fonts.forEach(f => {
+                const btn = document.createElement('div');
+                btn.className = 'font-opt';
+                btn.innerText = f.name;
+                btn.style.fontFamily = f.family;
+                btn.onclick = () => selectFont(f.family, btn);
+                fGrid.appendChild(btn);
+            });
+
+            // 2. Load Real Data from Server
+            if (typeof loadProfileData === 'function') {
+                try {
+                    await loadProfileData();
+                    // Sync internal state with loaded DOM values after loadProfileData populates them
+                    state.avatar = document.getElementById('preview-avatar').src;
+                    const previewName = document.getElementById('preview-name');
+                    state.font = (previewName.style.fontFamily || 'Nunito').replace(/['"]/g, '').split(',')[0];
+                    state.banner = document.getElementById('banner-color-input').value;
+
+                    // Re-highlight correct items
+                    document.querySelectorAll('.avatar-opt').forEach(el => {
+                        if(state.avatar.includes(el.getAttribute('src'))) el.classList.add('selected');
+                    });
+                    document.querySelectorAll('.font-opt').forEach(el => {
+                        if(state.font === el.style.fontFamily.replace(/['"]/g, '').split(',')[0]) el.classList.add('selected');
+                    });
+                    
+                    updatePreview();
+                } catch(e) { console.error("Sync failed", e); }
+            }
+        }
+
+        function selectAvatar(src, el) {
+            state.avatar = src;
+            document.querySelectorAll('.avatar-opt').forEach(i => i.classList.remove('selected'));
+            if(el) el.classList.add('selected');
+            updatePreview();
+        }
+
+        function selectBanner(color, el) {
+            state.banner = color;
+            const hex = color.includes('linear-gradient') ? color.match(/#[a-fA-F0-9]{3,6}/)[0] : color;
+            document.getElementById('banner-color-input').value = hex;
+            document.getElementById('banner-hex-text').value = hex.toUpperCase();
+            document.querySelectorAll('.energy-orb').forEach(i => i.classList.remove('selected'));
+            if(el) el.classList.add('selected');
+            updatePreview();
+        }
+
+        function setCustomBanner(color) {
+            state.banner = color;
+            if(color.startsWith('#')) document.getElementById('banner-hex-text').value = color.toUpperCase();
+            document.querySelectorAll('.energy-orb').forEach(i => i.classList.remove('selected'));
+            updatePreview();
+        }
+
+        function selectFont(family, el) {
+            state.font = family;
+            document.querySelectorAll('.font-opt').forEach(i => i.classList.remove('selected'));
+            if(el) el.classList.add('selected');
+            updatePreview();
+        }
+
+        let cropState = {
+            dragging: false,
+            startX: 0, startY: 0,
+            posX: 0, posY: 0,
+            scale: 1,
+            initScale: 1
+        };
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.getElementById('crop-image');
+                    const modal = document.getElementById('cropper-modal');
+                    const area = document.getElementById('crop-area');
+                    
+                    img.src = e.target.result;
+                    img.onload = () => {
+                        // 1. Show modal first so dimensions are available
+                        modal.style.display = 'flex';
+                        
+                        // 2. Small timeout to ensure DOM has rendered dimensions
+                        setTimeout(() => {
+                            const scaleW = area.offsetWidth / img.naturalWidth;
+                            const scaleH = area.offsetHeight / img.naturalHeight;
+                            
+                            // Use fallback if offsetWidth is still 0
+                            const safeScaleW = scaleW || 0.5;
+                            const safeScaleH = scaleH || 0.5;
+                            
+                            cropState.initScale = Math.max(safeScaleW, safeScaleH);
+                            
+                            // Reset state
+                            cropState.scale = 1;
+                            cropState.posX = 0;
+                            cropState.posY = 0;
+                            document.getElementById('crop-zoom').value = 1;
+                            
+                            updateCropTransform();
+                        }, 10);
+                    };
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateCropTransform() {
+            const img = document.getElementById('crop-image');
+            const finalScale = cropState.initScale * cropState.scale;
+            
+            // We use transform-origin: center (default)
+            // Initially, the image is at 0,0 (top-left). 
+            // We need to move it so its CENTER matches the area CENTER, then apply drag offsets.
+            const area = document.getElementById('crop-area');
+            const centerX = area.offsetWidth / 2 - img.naturalWidth / 2;
+            const centerY = area.offsetHeight / 2 - img.naturalHeight / 2;
+            
+            const tx = centerX + cropState.posX;
+            const ty = centerY + cropState.posY;
+            
+            img.style.transform = `translate(${tx}px, ${ty}px) scale(${finalScale})`;
+        }
+
+        const cropArea = document.getElementById('crop-area');
+        const zoomSlider = document.getElementById('crop-zoom');
+
+        zoomSlider.oninput = (e) => {
+            cropState.scale = parseFloat(e.target.value);
+            updateCropTransform();
+        };
+
+        cropArea.onmousedown = (e) => {
+            cropState.dragging = true;
+            cropState.startX = e.clientX - cropState.posX;
+            cropState.startY = e.clientY - cropState.posY;
+        };
+
+        window.onmousemove = (e) => {
+            if (!cropState.dragging) return;
+            cropState.posX = e.clientX - cropState.startX;
+            cropState.posY = e.clientY - cropState.startY;
+            updateCropTransform();
+        };
+
+        window.onmouseup = () => cropState.dragging = false;
+
+        // Touch support
+        cropArea.ontouchstart = (e) => {
+            cropState.dragging = true;
+            cropState.startX = e.touches[0].clientX - cropState.posX;
+            cropState.startY = e.touches[0].clientY - cropState.posY;
+        };
+        cropArea.ontouchmove = (e) => {
+            if (!cropState.dragging) return;
+            e.preventDefault();
+            cropState.posX = e.touches[0].clientX - cropState.startX;
+            cropState.posY = e.touches[0].clientY - cropState.startY;
+            updateCropTransform();
+        };
+        cropArea.ontouchend = () => cropState.dragging = false;
+
+        function closeCropper() {
+            document.getElementById('cropper-modal').style.display = 'none';
+        }
+
+        function applyCrop() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = document.getElementById('crop-image');
+            const area = document.getElementById('crop-area');
+            
+            // Fixed output resolution
+            canvas.width = 600;
+            canvas.height = 600;
+
+            const ratio = canvas.width / area.offsetWidth;
+            const finalScale = cropState.initScale * cropState.scale;
+            
+            ctx.save();
+            // Move to canvas center
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            // Apply scale
+            ctx.scale(finalScale * ratio, finalScale * ratio);
+            // Apply drag offset (converted to image-relative scale)
+            ctx.translate(cropState.posX / finalScale, cropState.posY / finalScale);
+            // Draw image centered
+            ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+            ctx.restore();
+
+            state.avatar = canvas.toDataURL('image/webp', 0.9);
+            document.getElementById('preview-avatar').src = state.avatar;
+            closeCropper();
+        }
+
+        function updatePreview() {
+            document.getElementById('preview-banner').style.background = state.banner;
+            document.getElementById('preview-avatar').src = state.avatar;
+            const name = document.getElementById('full_name').value || 'New User';
+            const nameEl = document.getElementById('preview-name');
+            nameEl.innerText = name;
+            
+            // Apply Font from state
+            nameEl.style.fontFamily = state.font;
+
+            // Apply FX Classes
+            nameEl.className = 'card-name'; // Keep base class
+            // Clear old FX
+            nameEl.classList.forEach(cls => { if(cls.startsWith('fx-')) nameEl.classList.remove(cls); });
+            if(activeFontFX !== 'none') {
+                nameEl.classList.add('fx-' + activeFontFX);
+            }
+
+            document.getElementById('preview-bio').innerText = document.getElementById('bio').value || 'No bio provided yet.';
+        }
+
+        async function finalizeForge(e) {
+            if(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            console.log("Saving profile locally...");
+            
+            const user = DB.getCurrentUser();
+            if (!user) {
+                showToast("You are not logged in!", "error");
+                return;
+            }
+
+            const data = {
+                full_name: document.getElementById('full_name').value || user.username,
+                bio: document.getElementById('bio').value || '',
+                avatar: document.getElementById('preview-avatar').src,
+                profile_font: state.font || 'Nunito',
+                profile_fx: typeof activeFontFX !== 'undefined' ? activeFontFX : 'none',
+                banner_color: document.getElementById('banner-color-input').value
+            };
+
+            // 1. Show loading state
+            document.getElementById('success-overlay').style.display = 'flex';
+
+            // 2. Perform local save
+            setTimeout(() => {
+                if (DB.updateProfile(data)) {
+                    console.log("Profile saved successfully to LocalStorage!");
+                    localStorage.setItem('profile_setup_complete', 'true');
+                    
+                    // 3. Smooth transition to home
+                    window.location.replace('index.html');
+                } else {
+                    document.getElementById('success-overlay').style.display = 'none';
+                    showToast('Failed to save profile locally', 'error');
+                }
+            }, 800);
+        }
+
+        window.onload = () => {
+            init();
+        };
+    </script>
+</body>
+</html>

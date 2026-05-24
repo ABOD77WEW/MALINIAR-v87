@@ -1,0 +1,212 @@
+/* ==========================================================================
+   PREMIUM EMBEDDED PDF READER MODAL - Maliniar Anime Hub
+   ========================================================================== */
+
+/* 1. Modal Root Container */
+.pdf-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999; /* Ensure it stays on top of everything, including header */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                visibility 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Modal Open State */
+.pdf-modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 2. Glassmorphism Backdrop Overlay */
+.pdf-modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 12, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background 0.4s ease;
+}
+
+/* 3. Modal Inner Container */
+.pdf-modal-container {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    height: 85vh;
+    background: rgba(18, 18, 22, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 123, 0, 0.25); /* Premium orange/gold borders */
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 
+                0 0 40px rgba(255, 123, 0, 0.12); /* Subtle gold glow */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10000;
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Modal Open Container State */
+.pdf-modal.open .pdf-modal-container {
+    transform: scale(1) translateY(0);
+}
+
+/* 4. Modal Header */
+.pdf-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    background: rgba(24, 24, 30, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Title & Subtitle Wrapper */
+.pdf-modal-title-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: right;
+    width: 100%;
+}
+
+.pdf-modal-subtitle {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FF7B00; /* Signature Accent */
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.pdf-modal-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #FFFFFF;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+}
+
+/* 5. Premium Close Button */
+.pdf-modal-close {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    outline: none;
+    margin-right: 20px; /* Space between title and button */
+}
+
+.pdf-modal-close:hover {
+    background: linear-gradient(135deg, #FF3B30, #C0392B);
+    border-color: #FF3B30;
+    color: #FFFFFF;
+    transform: rotate(90deg) scale(1.08);
+    box-shadow: 0 0 15px rgba(255, 59, 48, 0.4);
+}
+
+.pdf-modal-close svg {
+    transition: transform 0.3s ease;
+}
+
+/* 6. Modal Body Wrapper */
+.pdf-modal-body {
+    flex-grow: 1;
+    position: relative;
+    background: #0d0d0f;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Custom Sleek Loader while PDF Loads */
+.pdf-modal-body::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 45px;
+    height: 45px;
+    margin-top: -22px;
+    margin-left: -22px;
+    border: 3px solid rgba(255, 123, 0, 0.1);
+    border-top: 3px solid #FF7B00;
+    border-radius: 50%;
+    animation: pdfLoaderSpin 1s linear infinite;
+    z-index: 1;
+}
+
+@keyframes pdfLoaderSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Hidden Loader when iframe is ready */
+.pdf-modal-body.loaded::before {
+    display: none;
+}
+
+/* 7. PDF iframe Styling */
+#pdf-reader-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #0d0d0f;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+#pdf-reader-frame.loaded {
+    opacity: 1;
+}
+
+/* 8. Body Lock Scroll */
+body.pdf-modal-open {
+    overflow: hidden !important;
+    padding-right: 8px; /* Prevent layout shift when scrollbar disappears */
+}
+
+/* 9. Responsive Adaptation */
+@media (max-width: 768px) {
+    .pdf-modal-container {
+        width: 95%;
+        height: 90vh;
+        border-radius: 20px;
+    }
+    
+    .pdf-modal-header {
+        padding: 14px 20px;
+    }
+    
+    .pdf-modal-title {
+        font-size: 16px;
+    }
+    
+    .pdf-modal-close {
+        width: 38px;
+        height: 38px;
+    }
+}

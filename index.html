@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maliniar - Anime Hub</title>
+    <meta name="description" content="Deep and powerful anime episode analysis platform.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800;900&family=Orbitron:wght@400;900&family=Permanent+Marker&family=Unbounded:wght@400;900&family=Righteous&family=Nosifer&family=Faster+One&family=Pirata+One&family=Monoton&family=Creepster&family=Outfit:wght@400;700;900&family=Tajawal:wght@400;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pdf-reader.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-wrapper">
+            <div class="logo-container">
+                <a href="index.html"><img src="images/logo.png" alt="Maliniar Logo" id="main-logo"></a>
+            </div>
+            <nav class="top-nav">
+                <!-- Home -->
+                <div class="nav-item active" data-tab="home" id="nav-home">
+                    <span>Home</span>
+                </div>
+                <!-- Anime & Manga - DISABLED -->
+                <div class="nav-item nav-item--disabled" data-maintenance="true" id="nav-series">
+                    <span>Anime & Manga</span>
+                </div>
+                <!-- Characters - DISABLED -->
+                <div class="nav-item nav-item--disabled" data-maintenance="true" id="nav-characters">
+                    <span>Characters</span>
+                </div>
+                <!-- Profile - DISABLED -->
+                <div class="nav-item nav-item--disabled" data-maintenance="true" id="nav-profile">
+                    <span>Profile</span>
+                </div>
+                <!-- رواياتي Tab — آخر تبويب قرب أيقونة الحساب -->
+                <div class="nav-item nav-item--riwayati" data-tab="riwayati" id="nav-riwayati">
+                    <span>رواياتي</span>
+                </div>
+                <!-- Hidden Analysis Tab -->
+                <div class="nav-item" data-tab="analysis" style="display: none;"></div>
+                <!-- Hidden Episode Analysis Tab -->
+                <div class="nav-item" data-tab="episode" style="display: none;"></div>
+                <!-- Hidden Re:Zero Analysis Tab -->
+                <div class="nav-item" data-tab="rezero-analysis" style="display: none;"></div>
+                <!-- Hidden Character Analysis Tab -->
+                <div class="nav-item" data-tab="character-analysis" style="display: none;"></div>
+                <!-- Hidden Re:Zero Episode Tab -->
+                <div class="nav-item" data-tab="rezero-episode-1" style="display: none;"></div>
+                <!-- Hidden Subaru Analysis Tab -->
+                <div class="nav-item" data-tab="subaru-analysis" style="display: none;"></div>
+                <!-- Hidden Zoro Analysis Tab -->
+                <div class="nav-item" data-tab="zoro-analysis" style="display: none;"></div>
+                <!-- Hidden Sanji Analysis Tab -->
+                <div class="nav-item" data-tab="sanji-analysis" style="display: none;"></div>
+                <!-- Hidden Emilia Analysis Tab -->
+                <div class="nav-item" data-tab="emilia-analysis" style="display: none;"></div>
+                <!-- Hidden Rem & Ram Analysis Tab -->
+                <div class="nav-item" data-tab="rem-ram-analysis" style="display: none;"></div>
+                <!-- Hidden رواياتي chapters tab -->
+                <div class="nav-item" data-tab="riwayati-chapters" style="display: none;"></div>
+            </nav>
+        </div>
+
+        <div class="header-actions" style="display: flex; align-items: center; gap: 16px;">
+
+            <!-- Auth Buttons Container -->
+            <div class="auth-buttons-container" id="header-auth-buttons"
+                style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;">
+                <!-- Reddish-Gold Sign Up Button -->
+                <a href="register.html" class="nav-item-btn"
+                    style="text-decoration: none; background: linear-gradient(145deg, #FF7B00, #FF4500); color: #fff; box-shadow: 0 4px 0 #CC3700; padding: 6px 12px; display: flex; gap: 6px; font-size: 12px; border-radius: 12px; justify-content: center; align-items: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14"
+                        fill="currentColor">
+                        <path
+                            d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                    </svg>
+                    <span>Sign Up</span>
+                </a>
+
+                <!-- Red Login Button -->
+                <a href="login.html" class="nav-item-btn"
+                    style="text-decoration: none; background: linear-gradient(145deg, #FF3B30, #C0392B); color: #fff; box-shadow: 0 4px 0 #922B21; padding: 6px 12px; display: flex; gap: 6px; font-size: 12px; border-radius: 12px; justify-content: center; align-items: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14"
+                        fill="currentColor">
+                        <path
+                            d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z" />
+                    </svg>
+                    <span>Login</span>
+                </a>
+            </div>
+
+            <label class="switch" id="theme-switch">
+                <input id="checkbox" type="checkbox" />
+                <span class="slider">
+                    <div class="star star_1"></div>
+                    <div class="star star_2"></div>
+                    <div class="star star_3"></div>
+                    <svg viewBox="0 0 16 16" class="cloud_1 cloud">
+                        <path transform="matrix(.77976 0 0 .78395-299.99-418.63)" fill="#fff"
+                            d="m391.84 540.91c-.421-.329-.949-.524-1.523-.524-1.351 0-2.451 1.084-2.485 2.435-1.395.526-2.388 1.88-2.388 3.466 0 1.874 1.385 3.423 3.182 3.667v.034h12.73v-.006c1.775-.104 3.182-1.584 3.182-3.395 0-1.747-1.309-3.186-2.994-3.379.007-.106.011-.214.011-.322 0-2.707-2.271-4.901-5.072-4.901-2.073 0-3.856 1.202-4.643 2.925">
+                        </path>
+                    </svg>
+                </span>
+            </label>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Tab 1: Home Content -->
+        <div id="tab-home" class="tab-content active">
+            <!-- Mighty Hero Section -->
+            <section class="mighty-hero">
+                <div class="mighty-text">
+                    <h1>DECODE<br><span class="highlight">EVERY</span><br>FRAME</h1>
+                    <p>Welcome to Maliniar. The world's most powerful platform for deep, frame-by-frame anime analysis,
+                        character psychology, and hidden symbolism. No fluff. Just raw, unadulterated insight.</p>
+                    <button class="btn btn-primary">Enter the Void</button>
+                </div>
+                <div class="mighty-image-container">
+                    <!-- Premium Glowing Border Wrapper -->
+                    <div class="mighty-frame-wrapper">
+                        <div class="mighty-frame-glow"></div>
+                        <div class="mighty-frame">
+                            <!-- Premium Signature Hat with 7s Reflections -->
+                            <div class="premium-hat-wrapper">
+                                <img src="images/search-on.png" alt="Signature Hat" class="premium-hat">
+                                <div class="hat-shine-overlay">
+                                    <div class="shine-line"></div>
+                                </div>
+                            </div>
+                            <img src="images/mascot.png" alt="Maliniar Mascot" class="mighty-mascot static-mascot">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mighty Stats -->
+            <section class="mighty-stats">
+                <div class="stat-box">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Pure Analysis</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">Deep</span>
+                    <span class="stat-label">Psychological Breakdowns</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">Zero</span>
+                    <span class="stat-label">Surface Level Fluff</span>
+                </div>
+            </section>
+
+            <!-- Metrics -->
+            <section class="metrics-section">
+                <div class="metrics-container">
+                    <div class="metric-card">
+                        <div class="svg-progress">
+                            <svg viewBox="0 0 36 36" class="circular-chart yellow">
+                                <path class="circle-bg"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" stroke-dasharray="98, 100"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <text x="18" y="20.35" class="percentage">98%</text>
+                            </svg>
+                        </div>
+                        <h3>Analysis Depth</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="svg-progress">
+                            <svg viewBox="0 0 36 36" class="circular-chart blue">
+                                <path class="circle-bg"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" stroke-dasharray="95, 100"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <text x="18" y="20.35" class="percentage">95%</text>
+                            </svg>
+                        </div>
+                        <h3>Psychology Accuracy</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="svg-progress">
+                            <svg viewBox="0 0 36 36" class="circular-chart green">
+                                <path class="circle-bg"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" stroke-dasharray="99, 100"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <text x="18" y="20.35" class="percentage">99%</text>
+                            </svg>
+                        </div>
+                        <h3>Frames Decoded</h3>
+                    </div>
+                </div>
+            </section>
+            <!-- Certification (Moved inside Home Tab) -->
+            <section class="certification-section">
+                <div class="fcc-badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="fcc-icon">
+                        <path fill="#000000" stroke="#FFC800" stroke-width="0.5"
+                            d="M11.66 2.03c.31-.18.7.07.7.43.01.69.1 1.39.29 2.06.67 2.37 2.55 4.1 4.54 5.3 1.13.69 1.85 1.93 1.85 3.26 0 4.14-3.36 7.5-7.5 7.5S4 17.22 4 13.08c0-1.41.4-2.73 1.09-3.85C5.95 8.11 9.01 5.98 11.66 2.03z" />
+                    </svg>
+                    <div class="fcc-text">
+                        <h4>freeCodeCamp</h4>
+                        <p>Certified Developer</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div id="tab-series" class="tab-content">
+            <section class="series-section">
+                <div class="section-header">
+                    <h1 class="section-title"><span class="white-text">Anime</span> & <span
+                            class="yellow-text">Manga</span></h1>
+                    <p>Deep dive into your favorite series frame by frame.</p>
+                </div>
+
+                <div class="catalog-controls search-centered">
+                    <div class="search-wrapper">
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="series-search" placeholder="Search anime, manga, or character..." autocomplete="off">
+                            <span class="search-results-count" id="series-results-count"></span>
+                            <button class="search-clear-btn" id="series-clear-btn" aria-label="Clear search">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Suggestions Dropdown (populated by JS) -->
+                        <div class="search-suggestions" id="series-suggestions" role="listbox" aria-label="Search suggestions"></div>
+                    </div>
+                </div>
+
+                <div class="series-grid-main">
+                    <!-- Card 1: One Piece (Anime) -->
+                    <div class="anime-card">
+                        <div class="card-image-wrapper">
+                            <!-- Badge: Anime -->
+                            <div class="card-tag tag-anime">Anime</div>
+
+                            <img src="images/one piece.webp" alt="One Piece Anime" class="shimmer-reveal">
+                            <div class="card-overlay"><button class="btn-analyze"
+                                    onclick="document.querySelector('.nav-item[data-tab=\'analysis\']').click();">Analyze</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="anime-name">One Piece</h3>
+                            <div class="anime-meta">
+                                <span class="meta-item">1999</span>
+                                <span class="meta-item">1100+ Eps</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Re:Zero (Anime) -->
+                    <div class="anime-card">
+                        <div class="card-image-wrapper">
+                            <!-- Badge: Anime -->
+                            <div class="card-tag tag-anime">Anime</div>
+
+                            <img src="images/re zero.jpg" alt="Re:Zero Anime" class="shimmer-reveal">
+                            <div class="card-overlay"><button class="btn-analyze"
+                                    onclick="document.querySelector('.nav-item[data-tab=\'rezero-analysis\']').click(); window.scrollTo(0,0);">Analyze</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="anime-name">Re:Zero</h3>
+                            <div class="anime-meta">
+                                <span class="meta-item">2016</span>
+                                <span class="meta-item">50+ Eps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: Characters Content -->
+        <div id="tab-characters" class="tab-content">
+            <section class="characters-section">
+                <div class="section-header" style="text-align: center; margin-bottom: 20px;">
+                    <h1 class="section-title"><span class="white-text">Anime</span> <span
+                            class="yellow-text">Characters</span></h1>
+                    <p style="color: var(--text-secondary); font-size: 16px; font-weight: 800;">Discover the deepest
+                        secrets of your favorite characters.</p>
+                </div>
+
+                <!-- Search Box for Characters -->
+                <div class="catalog-controls search-centered" style="margin-bottom: 40px;">
+                    <div class="search-wrapper">
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="character-search"
+                                placeholder="Search for a character (e.g. Luffy, Subaru)..." autocomplete="off">
+                            <span class="search-results-count" id="char-results-count"></span>
+                            <button class="search-clear-btn" id="char-clear-btn" aria-label="Clear search">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Character Suggestions Dropdown -->
+                        <div class="search-suggestions" id="char-suggestions" role="listbox" aria-label="Character suggestions"></div>
+                    </div>
+                </div>
+
+                <div class="series-grid-main">
+                    <!-- ONE PIECE CHARACTERS -->
+                    <!-- Character Card (Luffy) -->
+                    <div class="anime-card character-card" onclick="switchTab('character-analysis')">
+                        <div class="character-card-inner">
+                            <div class="character-image-wrapper">
+                                <img src="images/luffy.png" alt="Monkey D. Luffy"
+                                    class="character-img shimmer-reveal loaded">
+                                <div class="card-overlay"><button class="btn-analyze"
+                                        onclick="switchTab('character-analysis')">Analyze</button>
+                                </div>
+                            </div>
+
+                            <div class="character-info">
+                                <h3 class="character-name">Monkey D. Luffy</h3>
+
+                                <div class="character-anime">
+                                    <img src="images/one-piece-logo-18.png" alt="One Piece" class="anime-icon">
+                                    <span>One Piece</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Character Card (Zoro) -->
+                    <div class="anime-card character-card" onclick="switchTab('zoro-analysis')">
+                        <div class="character-card-inner">
+                            <div class="character-image-wrapper">
+                                <img src="images/zoro.png" alt="Roronoa Zoro"
+                                    class="character-img shimmer-reveal loaded">
+                                <div class="card-overlay"><button class="btn-analyze"
+                                        onclick="switchTab('zoro-analysis')">Analyze</button>
+                                </div>
+                            </div>
+
+                            <div class="character-info">
+                                <h3 class="character-name">Roronoa Zoro</h3>
+
+                                <div class="character-anime">
+                                    <img src="images/one-piece-logo-18.png" alt="One Piece" class="anime-icon">
+                                    <span>One Piece</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Character Card (Sanji) -->
+                    <div class="anime-card character-card" onclick="switchTab('sanji-analysis')">
+                        <div class="character-card-inner">
+                            <div class="character-image-wrapper">
+                                <img src="images/sanji.png" alt="Vinsmoke Sanji"
+                                    class="character-img shimmer-reveal loaded">
+                                <div class="card-overlay"><button class="btn-analyze"
+                                        onclick="switchTab('sanji-analysis')">Analyze</button>
+                                </div>
+                            </div>
+
+                            <div class="character-info">
+                                <h3 class="character-name">Vinsmoke Sanji</h3>
+
+                                <div class="character-anime">
+                                    <img src="images/one-piece-logo-18.png" alt="One Piece" class="anime-icon">
+                                    <span>One Piece</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RE:ZERO CHARACTERS -->
+                    <!-- Character Card (Subaru) -->
+                    <div class="anime-card character-card" onclick="switchTab('subaru-analysis')">
+                        <div class="character-card-inner">
+                            <div class="character-image-wrapper">
+                                <img src="images/subaru.png" alt="Subaru Natsuki"
+                                    class="character-img shimmer-reveal loaded">
+                                <div class="card-overlay"><button class="btn-analyze"
+                                        onclick="switchTab('subaru-analysis')">Analyze</button>
+                                </div>
+                            </div>
+
+                            <div class="character-info">
+                                <h3 class="character-name">Subaru Natsuki</h3>
+
+                                <div class="character-anime">
+                                    <img src="images/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_logo.svg" alt="Re:Zero"
+                                        class="anime-icon">
+                                    <span>Re:Zero</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Character Card (Emilia) -->
+                    <div class="anime-card character-card" onclick="switchTab('emilia-analysis')">
+                        <div class="character-card-inner">
+                            <div class="character-image-wrapper">
+                                <img src="images/Emilia.png" alt="Emilia" class="character-img shimmer-reveal loaded">
+                                <div class="card-overlay"><button class="btn-analyze"
+                                        onclick="switchTab('emilia-analysis')">Analyze</button>
+                                </div>
+                            </div>
+
+                            <div class="character-info">
+                                <h3 class="character-name">Emilia</h3>
+
+                                <div class="character-anime">
+                                    <img src="images/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_logo.svg" alt="Re:Zero"
+                                        class="anime-icon">
+                                    <span>Re:Zero</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Character Card (Rem & Ram) -->
+                    <div class="anime-card character-card" onclick="switchTab('rem-ram-analysis')">
+                        <div class="character-card-inner">
+                            <div class="character-image-wrapper">
+                                <img src="images/rem&ram.png" alt="Rem & Ram"
+                                    class="character-img shimmer-reveal loaded">
+                                <div class="card-overlay"><button class="btn-analyze"
+                                        onclick="switchTab('rem-ram-analysis')">Analyze</button>
+                                </div>
+                            </div>
+
+                            <div class="character-info">
+                                <h3 class="character-name">Rem & Ram</h3>
+
+                                <div class="character-anime">
+                                    <img src="images/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_logo.svg" alt="Re:Zero"
+                                        class="anime-icon">
+                                    <span>Re:Zero</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab 3: Analysis Content -->
+        <div id="tab-analysis" class="tab-content">
+            <!-- Hero Section -->
+            <section class="analysis-hero">
+                <!-- Premium Return Button -->
+                <button class="global-return-btn"
+                    onclick="document.querySelector('.nav-item[data-tab=\'series\']').click(); window.scrollTo(0,0);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="hero-bg" style="background-image: url('images/one piece h.jpg'); filter: brightness(0.4);"></div>
+                <div class="hero-gradient"></div>
+
+                <div class="anime-info-container">
+                    <img src="images/one piece.webp" alt="One Piece" class="anime-poster">
+                    <div class="anime-details">
+                        <h1 class="anime-title">One Piece</h1>
+                        <div class="anime-stats">
+                            <div class="stat-badge imdb">
+                                <span class="imdb-logo">IMDb</span>
+                                <span>8.9/10</span>
+                            </div>
+                            <div class="stat-badge">TV Series (1999– )</div>
+                            <div class="stat-badge">Toei Animation</div>
+                        </div>
+                        <p class="anime-synopsis">
+                            Follows the adventures of Monkey D. Luffy and his pirate crew in order to find the greatest
+                            treasure ever left by the legendary Pirate, Gold Roger. The famous mystery treasure named
+                            "One Piece".
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Episodes Grid -->
+            <section class="episodes-section">
+                <h2 class="section-heading">Episodes Matrix</h2>
+
+                <div class="episode-list">
+                    <!-- Episode 1 -->
+                    <div class="episode-card">
+                        <span class="ep-number">01</span>
+                        <img src="images/was-episode-1-a-good-introduction-to-the-series-v0-blbqbzzmf7jb1.webp"
+                            alt="Episode 1" class="ep-thumbnail">
+                        <div class="ep-info">
+                            <div class="ep-rating">
+                                <span class="imdb-logo">IMDb</span>
+                                <span>8.2</span>
+                            </div>
+                            <h3 class="ep-title">I'm Luffy! The Man Who Will Become the Pirate King!</h3>
+                            <p class="ep-desc">Alvida's crew is raiding a cruise ship when they find a barrel. When they
+                                open it, a boy named Luffy pops out. He claims he's going to be the Pirate King.</p>
+                        </div>
+                        <button class="btn-decode"
+                            onclick="document.querySelector('.nav-item[data-tab=\'episode\']').click(); window.scrollTo(0,0);">Decode
+                            Frame</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: Re:Zero Analysis Content -->
+        <div id="tab-rezero-analysis" class="tab-content">
+            <!-- Hero Section -->
+            <section class="analysis-hero">
+                <!-- Premium Return Button -->
+                <button class="global-return-btn"
+                    onclick="document.querySelector('.nav-item[data-tab=\'series\']').click(); window.scrollTo(0,0);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <!-- Re:Zero Header Image -->
+                <div class="hero-bg"
+                    style="background-image: url('images/re zero h.jpg'); filter: brightness(0.4);"></div>
+                <div class="hero-gradient"></div>
+
+                <div class="anime-info-container">
+                    <img src="images/re zero.jpg" alt="Re:Zero" class="anime-poster">
+                    <div class="anime-details">
+                        <h1 class="anime-title">Re:Zero</h1>
+                        <div class="anime-stats">
+                            <div class="stat-badge imdb">
+                                <span class="imdb-logo">IMDb</span>
+                                <span>8.7/10</span>
+                            </div>
+                            <div class="stat-badge">TV Series (2016– )</div>
+                            <div class="stat-badge">White Fox</div>
+                        </div>
+                        <p class="anime-synopsis">
+                            Subaru Natsuki is a NEET who is suddenly summoned to a fantasy world. After dying while
+                            trying to help a young elf, he discovers he has the power to rewind time by dying—a power he
+                            calls "Return by Death."
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Episodes Grid -->
+            <section class="episodes-section">
+                <h2 class="section-heading">Episodes Matrix</h2>
+
+                <div class="episode-list">
+                    <!-- Episode 1 -->
+                    <div class="episode-card">
+                        <span class="ep-number">01</span>
+                        <img src="images/re zero 1 image.jpg" alt="Episode 1" class="ep-thumbnail">
+                        <div class="ep-info">
+                            <div class="ep-rating">
+                                <span class="imdb-logo">IMDb</span>
+                                <span>8.4</span>
+                            </div>
+                            <h3 class="ep-title">The End of the Beginning and the Beginning of the End</h3>
+                            <p class="ep-desc">Subaru Natsuki is suddenly summoned to another world. With no sign of who
+                                summoned him, things get even worse when he is attacked by thugs.</p>
+                        </div>
+                        <button class="btn-decode"
+                            onclick="document.querySelector('.nav-item[data-tab=\'rezero-episode-1\']').click(); window.scrollTo(0,0);">Decode
+                            Frame</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: Re:Zero Episode 1 Analysis Content -->
+        <div id="tab-rezero-episode-1" class="tab-content">
+            <!-- Episode Hero -->
+            <section class="ep-analysis-hero">
+                <!-- Premium Return Button -->
+                <button class="global-return-btn"
+                    onclick="document.querySelector('.nav-item[data-tab=\'rezero-analysis\']').click(); window.scrollTo(0,0);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="hero-bg"
+                    style="background-image: url('images/re zero 1 image.jpg'); filter: brightness(0.5);">
+                </div>
+                <div class="hero-gradient"></div>
+
+                <div class="ep-hero-content">
+                    <span class="ep-hero-number">EPISODE 01</span>
+                    <h1 class="ep-hero-title">The End of the Beginning and the Beginning of the End</h1>
+                    <div class="ep-hero-meta">
+                        <div class="stat-badge imdb">
+                            <span class="imdb-logo">IMDb</span>
+                            <span>8.4</span>
+                        </div>
+                        <div class="stat-badge">Aired: Apr 4, 2016</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deep Analysis Matrix (Bento Layout) -->
+            <section class="deep-analysis-matrix">
+                <h2 class="section-heading" style="justify-content: center; margin-bottom: 40px; font-size: 42px;">The
+                    Core Matrix</h2>
+
+                <div class="analysis-bento">
+                    <!-- Row 1: Metrics Dashboard (Full Width) -->
+                    <div class="bento-card bento-full metrics-dashboard">
+                        <div class="metrics-dashboard-inner">
+                            <div class="metrics-grid">
+                                <div class="metric-circle-box">
+                                    <svg viewBox="0 0 36 36" class="circular-chart yellow">
+                                        <path class="circle-bg"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle" stroke-dasharray="92, 100"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <text x="18" y="20.35" class="percentage">92%</text>
+                                    </svg>
+                                    <h4>World Depth</h4>
+                                </div>
+                                <div class="metric-circle-box">
+                                    <svg viewBox="0 0 36 36" class="circular-chart blue">
+                                        <path class="circle-bg"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle" stroke-dasharray="98, 100"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <text x="18" y="20.35" class="percentage">98%</text>
+                                    </svg>
+                                    <h4>Despair Factor</h4>
+                                </div>
+                            </div>
+                            <div class="bar-chart-container">
+                                <h3>Psychological State: Subaru</h3>
+                                <div class="bar-row">
+                                    <span class="bar-label">Confusion</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width: 85%; background: #ff4757;"></div>
+                                    </div>
+                                    <span class="bar-value">85%</span>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">Hope</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width: 30%; background: var(--accent-color);">
+                                        </div>
+                                    </div>
+                                    <span class="bar-value">30%</span>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">Loop Resilience</span>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" style="width: 10%; background: #00a6ff;"></div>
+                                    </div>
+                                    <span class="bar-value">10%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Philosophy & Symbolism -->
+                    <div class="bento-card bento-7 philosophy-card">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--accent-color)"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <h3>The Satella Enigma</h3>
+                        <p>When the Silver-Haired Girl calls herself "Satella," she is testing Subaru. In this world,
+                            that is the <span class="highlight">Forbidden Name</span> of the Witch of Envy. Subaru's
+                            lack of reaction proves he is truly from another world.</p>
+                    </div>
+
+                    <div class="bento-card bento-5 barrel-card">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--accent-color)"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="7" width="18" height="13" rx="2" />
+                                <path d="M16 7V5a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v2" />
+                            </svg>
+                        </div>
+                        <h3>Subaru's Inventory</h3>
+                        <p>Corn chips, a cell phone, and instant ramen. These mundane items act as <span
+                                class="highlight">Anchors to Reality</span>, highlighting the absurdity of his sudden
+                            summoning.</p>
+                    </div>
+
+                    <!-- Row 3: Huge Cinematic Quote (Full Width) -->
+                    <div class="bento-card bento-full quote-card">
+                        <blockquote>"I will save you... No matter how many times I have to die."</blockquote>
+                        <div class="quote-author">- Subaru Natsuki, The First Vow.</div>
+                    </div>
+
+                    <!-- Row 4: Direction (Left) & Foil (Right) -->
+                    <div class="bento-card bento-6 visual-card">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--accent-color)"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="23 7 16 12 23 17 23 7" />
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                            </svg>
+                        </div>
+                        <h3>Framing Despair</h3>
+                        <p>The cinematography shifts from <span class="highlight">Vibrant High-Angle</span> shots in the
+                            marketplace to <span class="highlight">Claustrophobic Low-Angle</span> shots in the loot
+                            cellar, mimicking Subaru's complete loss of control.</p>
+                    </div>
+
+                    <div class="bento-card bento-6 koby-card">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#ff4757"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                <line x1="12" y1="9" x2="12" y2="13" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                        </div>
+                        <h3>The Bloodied Contrast</h3>
+                        <p>The bright silver of Emilia's insignia against the dark pool of blood in the cellar serves as
+                            a visual metaphor for the <span class="highlight">Death of Innocence</span> and the brutal
+                            reality of the Re:Zero world.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- Tab: Subaru Analysis Content -->
+        <div id="tab-subaru-analysis" class="tab-content">
+            <section class="char-analysis-hero">
+                <!-- Premium Return Button -->
+                <button class="global-return-btn"
+                    onclick="document.querySelector('.nav-item[data-tab=\'characters\']').click(); window.scrollTo(0,0);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="char-hero-bg" style="background-image: url('images/re zero header.jpg');"></div>
+                <div class="char-hero-overlay"></div>
+
+                <div class="char-hero-content">
+                    <div class="char-image-container">
+                        <img src="images/subaru.png" alt="Subaru" class="char-main-img no-shimmer">
+                        <div class="char-glow"></div>
+                    </div>
+                    <div class="char-details">
+
+                        <h1 class="char-name-title">Natsuki <span class="highlight">Subaru</span></h1>
+                        <div class="char-stats-summary">
+                            <div class="mini-stat">
+                                <span class="val">Infinite</span>
+                                <span class="lbl">Retries</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">Envy</span>
+                                <span class="lbl">Authority</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">Human</span>
+                                <span class="lbl">Limit</span>
+                            </div>
+                        </div>
+                        <p class="char-bio">
+                            A ordinary NEET suddenly summoned to a fantasy world. Subaru possesses the ability "Return
+                            by Death," allowing him to rewind time upon dying. His journey is a brutal test of mental
+                            fortitude and self-worth.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deep Psychological Analysis -->
+            <section class="char-deep-analysis">
+                <div class="analysis-bento">
+                    <!-- Row 1: Core Traits -->
+                    <div class="bento-card bento-7 glass-card trait-card">
+                        <div class="card-badge">Psychological Profile</div>
+                        <h3>The Fragile Ego</h3>
+                        <p>Subaru begins as a character seeking <span class="highlight">Validation</span> through heroic
+                            deeds. His writing is a deconstruction of the "Isekai Protagonist" trope. He isn't special
+                            or powerful; he is a vulnerable human being forced to endure trauma that would break anyone
+                            else. His true strength is not his power, but his <span class="highlight">Resilience</span>.
+                        </p>
+                        <div class="trait-tags">
+                            <span class="t-tag">Self-Loathing</span>
+                            <span class="t-tag">Determined</span>
+                            <span class="t-tag">Empathetic</span>
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-5 glass-card radar-card">
+                        <div class="card-badge">Mental Resilience</div>
+                        <h3>Sanity Matrix</h3>
+                        <div class="stat-bars">
+                            <div class="s-bar">
+                                <div class="s-info"><span>Pain Tolerance</span><span>99%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 99%; background: #ff4d4d;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Trauma Level</span><span>100%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 100%; background: #4d94ff;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Social Intelligence</span><span>85%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 85%; background: #ffd700;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Character Arc Evolution (Full Width) -->
+                    <div class="bento-card bento-full development-journey-card">
+                        <div class="card-badge">Developmental Breakdown</div>
+                        <h3>The Cycle of Suffering</h3>
+                        <p>Unlike many Shonen heroes, Subaru's growth is measured by his <span
+                                class="highlight">Self-Acceptance</span>. He moves from wanting to be a "Main Character"
+                            to accepting his flaws and relying on others.</p>
+
+                        <div class="development-metrics">
+                            <div class="dev-chart">
+                                <h4>Arc 1 (The Arrogant)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Arrogance</span><span>80%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 80%; background: #ff9f43;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Capability</span><span>10%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 10%; background: #ee5253;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>Arc 3 (The Broken)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Despair</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #5f27cd;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Sanity</span><span>5%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 5%; background: #341f97;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>Arc 4 (The Realized)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Self-Worth</span><span>90%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 90%; background: #10ac84;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Maturity</span><span>95%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 95%; background: #222f3e;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Writing Analysis & Ultimate Authority -->
+                    <div class="bento-card bento-7 glass-card writing-card">
+                        <div class="card-badge">Narrative Structure</div>
+                        <h3>The Anti-Hero's Journey</h3>
+                        <p>Tappei Nagatsuki uses Subaru as a tool to explore <span class="highlight">Human
+                                Vulnerability</span>. While most heroes grow through victory, Subaru grows through
+                            absolute defeat. His writing is a masterclass in psychological realism within a high-fantasy
+                            setting.</p>
+                    </div>
+
+                    <div class="bento-card bento-5 transformation-card">
+                        <div class="card-badge">Cursed Gift</div>
+                        <h3>Return by Death</h3>
+                        <p>The ultimate authority granted by the Witch of Envy. It is not a power, but a <span
+                                class="highlight">Curse of Immortality</span> that forces him to carry the weight of
+                            every failed timeline alone.</p>
+                    </div>
+
+                    <!-- Row 4: Bonds & Quotes -->
+                    <div class="bento-card bento-6 bond-card">
+                        <h3>The Pillars of Support</h3>
+                        <p>Subaru's journey is defined by those he protects. His love for Emilia and Rem is what
+                            prevents him from falling into permanent madness. They are his "Checkpoints" for humanity.
+                        </p>
+                        <div class="bond-icons">
+                            <img src="images/Emilia.png" alt="Emilia" class="bond-img" title="Emilia">
+                            <img src="images/rem&ram.png" alt="Rem" class="bond-img" title="Rem">
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-6 quote-card char-quote"
+                        style="background: linear-gradient(135deg, #5f27cd, #341f97);">
+                        <blockquote style="color: #fff;">"I know how it feels to be a failure. But I also know that as
+                            long as you're alive, you can start over."</blockquote>
+                        <div class="quote-author" style="color: rgba(255,255,255,0.7);">- Subaru Natsuki</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: Zoro Analysis Content -->
+        <div id="tab-zoro-analysis" class="tab-content">
+            <section class="char-analysis-hero">
+                <!-- Premium Return Button -->
+                <button class="global-return-btn"
+                    onclick="document.querySelector('.nav-item[data-tab=\'characters\']').click(); window.scrollTo(0,0);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="char-hero-bg"
+                    style="background-image: url('images/f40712693b733458dd2868da02f18994 (1).jpg');"></div>
+                <div class="char-hero-overlay"></div>
+
+                <div class="char-hero-content">
+                    <div class="char-image-container">
+                        <img src="images/zoro.png" alt="Zoro" class="char-main-img no-shimmer">
+                        <div class="char-glow"></div>
+                    </div>
+                    <div class="char-details">
+
+                        <h1 class="char-name-title">Roronoa <span class="highlight">Zoro</span></h1>
+                        <div class="char-stats-summary">
+                            <div class="mini-stat">
+                                <span class="val">1.1B</span>
+                                <span class="lbl">Bounty</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">3-Sword</span>
+                                <span class="lbl">Style</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">Stoic</span>
+                                <span class="lbl">Spirit</span>
+                            </div>
+                        </div>
+                        <p class="char-bio">
+                            The first member to join Luffy's crew, Zoro is a master swordsman who aims to become the
+                            greatest in the world. Known for his legendary endurance and unwavering loyalty to his
+                            captain.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deep Psychological Analysis -->
+            <section class="char-deep-analysis">
+                <div class="analysis-bento">
+                    <!-- Row 1: Core Traits -->
+                    <div class="bento-card bento-7 glass-card trait-card">
+                        <div class="card-badge">Psychological Core</div>
+                        <h3>The Path of the Asura</h3>
+                        <p>Zoro's psychology is rooted in <span class="highlight">Absolute Loyalty</span> and a strict
+                            code of Bushido. Unlike many others, Zoro's growth is often shown through his physical
+                            endurance—his body suffers to protect the dreams of others. He is the anchor of the crew,
+                            providing cold logic when emotions run high.</p>
+                        <div class="trait-tags">
+                            <span class="t-tag">Discipline</span>
+                            <span class="t-tag">Loyalty</span>
+                            <span class="t-tag">Stoicism</span>
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-5 glass-card radar-card">
+                        <div class="card-badge">Combat Matrix</div>
+                        <h3>Power Scaling</h3>
+                        <div class="stat-bars">
+                            <div class="s-bar">
+                                <div class="s-info"><span>Attack Power</span><span>98%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 98%; background: #ff4d4d;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Endurance</span><span>100%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 100%; background: #4d94ff;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Haki Strength</span><span>95%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 95%; background: #ffd700;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Character Arc Evolution (Full Width) -->
+                    <div class="bento-card bento-full development-journey-card">
+                        <div class="card-badge">Character Arc Evolution</div>
+                        <h3>The Weight of a Promise</h3>
+                        <p>Zoro's journey is a steady climb towards the title of "World's Greatest Swordsman," marked by
+                            moments of extreme sacrifice that redefine his character.</p>
+
+                        <div class="development-metrics">
+                            <div class="dev-chart">
+                                <h4>East Blue (The Vow)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Ambition</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #ff9f43;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Humility</span><span>10%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 10%; background: #ee5253;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>Thriller Bark (Nothing Happened)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Loyalty</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #5f27cd;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Endurance</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #341f97;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>Wano (King of Hell)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Lethality</span><span>98%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 98%; background: #10ac84;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Conqueror's Haki</span><span>95%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 95%; background: #222f3e;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Writing Analysis & Ultimate State -->
+                    <div class="bento-card bento-7 glass-card writing-card">
+                        <div class="card-badge">Narrative Symbolism</div>
+                        <h3>The Demon Within</h3>
+                        <p>Oda uses Zoro as the manifestation of <span class="highlight">Grit</span>. His connection to
+                            Japanese Buddhist mythology (Asura) suggests that his strength comes from accepting a
+                            "hellish" path for the sake of his captain. He is the ultimate second-in-command.</p>
+                    </div>
+
+                    <div class="bento-card bento-5 transformation-card">
+                        <div class="card-badge">Ultimate Mastery</div>
+                        <h3>King of Hell</h3>
+                        <p>By mastering Enma and unleashing his Conqueror's Haki, Zoro accepts his destiny as a king of
+                            the underworld. This state represents his <span class="highlight">Peak Lethality</span>.</p>
+                    </div>
+
+                    <!-- Row 4: Bonds & Quotes -->
+                    <div class="bento-card bento-6 bond-card">
+                        <h3>Inherited Will & Rivalry</h3>
+                        <p>From his childhood promise to Kuina to his rivalry with Sanji and respect for Mihawk, Zoro's
+                            bonds are built on mutual strength and the pursuit of excellence.</p>
+                        <div class="bond-icons">
+                            <img src="images/sanji.png" alt="Sanji" class="bond-img" title="Sanji">
+                            <img src="images/shanks.png" alt="Mihawk Placeholder" class="bond-img" title="Mihawk">
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-6 quote-card char-quote"
+                        style="background: linear-gradient(135deg, #10ac84, #0a3d62);">
+                        <blockquote style="color: #fff;">"I'll become the greatest swordsman so that my name reaches
+                            even the heavens!"</blockquote>
+                        <div class="quote-author" style="color: rgba(255,255,255,0.7);">- Roronoa Zoro</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: Sanji Analysis Content -->
+        <div id="tab-sanji-analysis" class="tab-content">
+            <section class="char-analysis-hero">
+                <!-- Premium Return Button -->
+                <button class="global-return-btn"
+                    onclick="document.querySelector('.nav-item[data-tab=\'characters\']').click(); window.scrollTo(0,0);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="char-hero-bg" style="background-image: url('images/sanji header.jpg'); filter: brightness(0.4);"></div>
+                <div class="char-hero-overlay"></div>
+
+                <div class="char-hero-content">
+                    <div class="char-image-container">
+                        <img src="images/sanji.png" alt="Sanji" class="char-main-img no-shimmer">
+                        <div class="char-glow" style="background: radial-gradient(circle at center, rgba(255, 204, 0, 0.4) 0%, transparent 70%);"></div>
+                    </div>
+                    <div class="char-details">
+
+                        <h1 class="char-name-title">Vinsmoke <span class="highlight" style="color: #ffcc00; text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);">Sanji</span></h1>
+                        <div class="char-stats-summary">
+                            <div class="mini-stat">
+                                <span class="val">1.03B</span>
+                                <span class="lbl">Bounty</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">Black Leg</span>
+                                <span class="lbl">Style</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">Compassion</span>
+                                <span class="lbl">Core</span>
+                            </div>
+                        </div>
+                        <p class="char-bio">
+                            The cook of the Straw Hat Pirates. Born into the cold, emotionless Vinsmoke royal family, Sanji rejected his lineage to embrace the profound empathy taught to him by his adoptive father, Zeff. He fights exclusively with his legs to protect his hands, which are meant only for cooking.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deep Psychological Analysis -->
+            <section class="char-deep-analysis">
+                <div class="analysis-bento">
+                    <!-- Row 1: Core Traits -->
+                    <div class="bento-card bento-7 glass-card trait-card">
+                        <div class="card-badge" style="background: rgba(255, 204, 0, 0.15); color: #ffcc00; border-color: rgba(255, 204, 0, 0.3);">Psychological Core</div>
+                        <h3>The Burden of Kindness</h3>
+                        <p>Sanji's fundamental flaw and greatest strength is his <span class="highlight" style="color: #ffcc00;">Radical Empathy</span>. He physically cannot bring himself to deny food to a starving person, even an enemy. This stems from his childhood trauma of starvation. He masks this deep vulnerability with a suave, gentlemanly persona.</p>
+                        <div class="trait-tags">
+                            <span class="t-tag">Chivalrous</span>
+                            <span class="t-tag">Self-Sacrificing</span>
+                            <span class="t-tag">Passionate</span>
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-5 glass-card radar-card">
+                        <div class="card-badge" style="background: rgba(255, 204, 0, 0.15); color: #ffcc00; border-color: rgba(255, 204, 0, 0.3);">Combat Matrix</div>
+                        <h3>Power Scaling</h3>
+                        <div class="stat-bars">
+                            <div class="s-bar">
+                                <div class="s-info"><span>Attack Speed</span><span>99%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 99%; background: #ffcc00;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Observation Haki</span><span>100%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 100%; background: #4d94ff;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Durability (Exoskeleton)</span><span>90%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 90%; background: #ff4d4d;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Character Arc Evolution (Full Width) -->
+                    <div class="bento-card bento-full development-journey-card">
+                        <div class="card-badge" style="background: rgba(255, 204, 0, 0.15); color: #ffcc00; border-color: rgba(255, 204, 0, 0.3);">Character Arc Evolution</div>
+                        <h3>Embracing Humanity Over Perfection</h3>
+                        <p>Sanji's arc in Whole Cake Island is a masterclass in deconstructing the "Cool Guy" trope, forcing him to accept that asking for help does not make him weak.</p>
+
+                        <div class="development-metrics">
+                            <div class="dev-chart">
+                                <h4>Baratie (The Debt)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Guilt</span><span>90%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 90%; background: #ff9f43;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Self-Worth</span><span>30%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 30%; background: #ee5253;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>Whole Cake (The Breaking Point)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Despair</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #5f27cd;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Vulnerability</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #4d94ff;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>Wano (The Awakening)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Acceptance</span><span>95%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 95%; background: #10ac84;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Genetic Power</span><span>90%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 90%; background: #ffcc00;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Writing Analysis & Ultimate State -->
+                    <div class="bento-card bento-7 glass-card writing-card">
+                        <div class="card-badge" style="background: rgba(255, 204, 0, 0.15); color: #ffcc00; border-color: rgba(255, 204, 0, 0.3);">Narrative Symbolism</div>
+                        <h3>The Fire of Passion</h3>
+                        <p>Oda uses fire (Diable Jambe) as a literal manifestation of Sanji's <span class="highlight" style="color: #ffcc00;">Human Emotion</span>. While his siblings are cold, unfeeling weapons, Sanji's strength burns from his passion, love, and anger. He proves that empathy is not a weakness, but the ultimate source of strength.</p>
+                    </div>
+
+                    <div class="bento-card bento-5 transformation-card">
+                        <div class="card-badge" style="background: rgba(255, 204, 0, 0.15); color: #ffcc00; border-color: rgba(255, 204, 0, 0.3);">Ultimate Mastery</div>
+                        <h3>Ifrit Jambe</h3>
+                        <p>By combining his newly awakened Germa exoskeleton with his burning passion and advanced Haki, Sanji creates flames hotter than lightning. This state is the perfect union of his biology and his soul.</p>
+                    </div>
+
+                    <!-- Row 4: Bonds & Quotes -->
+                    <div class="bento-card bento-6 bond-card">
+                        <h3>Dichotomy of Rivalry</h3>
+                        <p>Sanji's dynamic with Zoro is crucial. Where Zoro is logic, ambition, and stoicism, Sanji is emotion, compassion, and passion. They are the two wings of the Pirate King, balancing each other perfectly.</p>
+                        <div class="bond-icons">
+                            <img src="images/luffy.png" alt="Luffy" class="bond-img" title="Luffy">
+                            <img src="images/zoro.png" alt="Zoro" class="bond-img" title="Zoro">
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-6 quote-card char-quote"
+                        style="background: linear-gradient(135deg, #cc8400, #4a3000);">
+                        <blockquote style="color: #fff;">"Men who can't wipe away the tears from a woman's eyes aren't real men."</blockquote>
+                        <div class="quote-author" style="color: rgba(255,255,255,0.7);">- Vinsmoke Sanji</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: Emilia Analysis Content -->
+        <div id="tab-emilia-analysis" class="tab-content">
+            <section class="char-analysis-hero">
+                <!-- Premium Return Button -->
+                <button class="global-return-btn"
+                    onclick="document.querySelector('.nav-item[data-tab=\'characters\']').click(); window.scrollTo(0,0);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="char-hero-bg" style="background-image: url('images/emilia header.jpg'); filter: brightness(0.4);"></div>
+                <div class="char-hero-overlay"></div>
+
+                <div class="char-hero-content">
+                    <div class="char-image-container">
+                        <img src="images/Emilia.png" alt="Emilia" class="char-main-img no-shimmer">
+                        <div class="char-glow" style="background: radial-gradient(circle at center, rgba(179, 157, 255, 0.4) 0%, transparent 70%);"></div>
+                    </div>
+                    <div class="char-details">
+
+                        <h1 class="char-name-title">Emilia <span class="highlight" style="color: #b39dff; text-shadow: 0 0 20px rgba(179, 157, 255, 0.5);">Camp</span></h1>
+                        <div class="char-stats-summary">
+                            <div class="mini-stat">
+                                <span class="val">Candidate</span>
+                                <span class="lbl">Royal Ruler</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">Spirit</span>
+                                <span class="lbl">Arts User</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">Half-Elf</span>
+                                <span class="lbl">Lineage</span>
+                            </div>
+                        </div>
+                        <p class="char-bio">
+                            A half-elf with silver hair, despised by the world due to her resemblance to the Witch of Envy. Despite facing severe prejudice and carrying immense self-doubt, Emilia maintains a kind heart and strives for a world where all races are treated equally.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deep Psychological Analysis -->
+            <section class="char-deep-analysis">
+                <div class="analysis-bento">
+                    <!-- Row 1: Core Traits -->
+                    <div class="bento-card bento-7 glass-card trait-card">
+                        <div class="card-badge" style="background: rgba(179, 157, 255, 0.15); color: #b39dff; border-color: rgba(179, 157, 255, 0.3);">Psychological Core</div>
+                        <h3>The Prison of Prejudice</h3>
+                        <p>Emilia's initial defining trait is her <span class="highlight" style="color: #b39dff;">Internalized Inferiority</span>. Society's constant hatred forced her to adopt a defensive, apologetic posture. She relies heavily on external anchors (like Puck) to justify her own existence, making her psychologically fragile at the start of the series.</p>
+                        <div class="trait-tags">
+                            <span class="t-tag">Compassionate</span>
+                            <span class="t-tag">Insecure</span>
+                            <span class="t-tag">Determined</span>
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-5 glass-card radar-card">
+                        <div class="card-badge" style="background: rgba(179, 157, 255, 0.15); color: #b39dff; border-color: rgba(179, 157, 255, 0.3);">Magic Matrix</div>
+                        <h3>Power Scaling</h3>
+                        <div class="stat-bars">
+                            <div class="s-bar">
+                                <div class="s-info"><span>Mana Capacity</span><span>95%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 95%; background: #b39dff;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Spirit Affinity</span><span>100%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 100%; background: #4d94ff;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Self-Reliance (Early)</span><span>20%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 20%; background: #ff4d4d;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Character Arc Evolution (Full Width) -->
+                    <div class="bento-card bento-full development-journey-card">
+                        <div class="card-badge" style="background: rgba(179, 157, 255, 0.15); color: #b39dff; border-color: rgba(179, 157, 255, 0.3);">Character Arc Evolution</div>
+                        <h3>The Awakening of the Frost Queen</h3>
+                        <p>Emilia's defining arc occurs in the Sanctuary, where she is forced to face her repressed memories and conquer her trials without the safety net of her father-figure spirit.</p>
+
+                        <div class="development-metrics">
+                            <div class="dev-chart">
+                                <h4>Arc 1-3 (The Sheltered)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Dependence</span><span>90%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 90%; background: #ff9f43;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Confidence</span><span>20%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 20%; background: #ee5253;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>Arc 4 (The Shattering)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Mental Stress</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #5f27cd;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Isolation</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #341f97;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>Arc 4 Conclusion (The Rebirth)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Autonomy</span><span>95%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 95%; background: #10ac84;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Resolve</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #b39dff;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Writing Analysis & Ultimate State -->
+                    <div class="bento-card bento-7 glass-card writing-card">
+                        <div class="card-badge" style="background: rgba(179, 157, 255, 0.15); color: #b39dff; border-color: rgba(179, 157, 255, 0.3);">Narrative Structure</div>
+                        <h3>Subverting the Damsel</h3>
+                        <p>Emilia is initially framed as the classic "Damsel in Distress" for Subaru to save. However, the narrative aggressively deconstructs this by making Subaru's white-knighting toxic to her autonomy. Her true salvation comes only when she saves <span class="highlight" style="color: #b39dff;">Herself</span> by walking through her own past.</p>
+                    </div>
+
+                    <div class="bento-card bento-5 transformation-card">
+                        <div class="card-badge" style="background: rgba(179, 157, 255, 0.15); color: #b39dff; border-color: rgba(179, 157, 255, 0.3);">Ultimate State</div>
+                        <h3>Reason to Believe</h3>
+                        <p>After conquering the trials, Emilia sheds her mental blocks and unlocks her true magical potential, utilizing devastating Ice Brand Arts and proving her worthiness as a royal candidate.</p>
+                    </div>
+
+                    <!-- Row 4: Bonds & Quotes -->
+                    <div class="bento-card bento-6 bond-card">
+                        <h3>A Grounded Partnership</h3>
+                        <p>Her relationship with Subaru shifts from a toxic pedestal to a mutual partnership. She learns to trust his belief in her, while he learns to respect her independence.</p>
+                        <div class="bond-icons">
+                            <img src="images/subaru.png" alt="Subaru" class="bond-img" title="Subaru">
+                            <img src="images/rem&ram.png" alt="Rem & Ram" class="bond-img" title="Rem & Ram">
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-6 quote-card char-quote"
+                        style="background: linear-gradient(135deg, #7b5fd6, #3f2a7a);">
+                        <blockquote style="color: #fff;">"I will not yield. I have my name, my life, and my past! I am Emilia, just Emilia!"</blockquote>
+                        <div class="quote-author" style="color: rgba(255,255,255,0.7);">- Emilia</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab: Rem & Ram Analysis Content -->
+        <div id="tab-rem-ram-analysis" class="tab-content">
+            <section class="char-analysis-hero">
+                <!-- Premium Return Button -->
+                <button class="global-return-btn"
+                    onclick="document.querySelector('.nav-item[data-tab=\'characters\']').click(); window.scrollTo(0,0);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="char-hero-bg" style="background-image: url('images/rem and ram header.jpg'); filter: brightness(0.4);"></div>
+                <div class="char-hero-overlay"></div>
+
+                <div class="char-hero-content">
+                    <div class="char-image-container">
+                        <img src="images/rem&ram.png" alt="Rem & Ram" class="char-main-img no-shimmer">
+                        <div class="char-glow" style="background: radial-gradient(circle at center, rgba(255, 105, 180, 0.3) 0%, rgba(135, 206, 235, 0.3) 70%);"></div>
+                    </div>
+                    <div class="char-details">
+
+                        <h1 class="char-name-title">Rem & <span class="highlight" style="color: #ff69b4; text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);">Ram</span></h1>
+                        <div class="char-stats-summary">
+                            <div class="mini-stat">
+                                <span class="val">Oni</span>
+                                <span class="lbl">Twins</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">Morningstar</span>
+                                <span class="lbl">Weapon</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="val">Wind</span>
+                                <span class="lbl">Magic</span>
+                            </div>
+                        </div>
+                        <p class="char-bio">
+                            Twin Oni maids serving at the Roswaal mansion. Ram, the older pink-haired twin, lost her horn and immense power to save her sister. Rem, the blue-haired twin, carries intense guilt and a severe inferiority complex, dedicating her life to making up for her sister's loss.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deep Psychological Analysis -->
+            <section class="char-deep-analysis">
+                <div class="analysis-bento">
+                    <!-- Row 1: Core Traits -->
+                    <div class="bento-card bento-7 glass-card trait-card">
+                        <div class="card-badge" style="background: rgba(135, 206, 235, 0.15); color: #87ceeb; border-color: rgba(135, 206, 235, 0.3);">Psychological Core</div>
+                        <h3>The Twin Mirrors of Guilt</h3>
+                        <p>The twins are defined by a complex web of <span class="highlight" style="color: #87ceeb;">Survivor's Guilt</span> and codependency. Rem secretly felt relief when Ram's horn was cut off, and she has spent every day since punishing herself for that fleeting thought. Ram masks her weakness with a sharp tongue and absolute reliance on Roswaal and Rem.</p>
+                        <div class="trait-tags">
+                            <span class="t-tag">Devoted (Rem)</span>
+                            <span class="t-tag">Pragmatic (Ram)</span>
+                            <span class="t-tag">Self-Deprecating</span>
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-5 glass-card radar-card">
+                        <div class="card-badge" style="background: rgba(255, 105, 180, 0.15); color: #ff69b4; border-color: rgba(255, 105, 180, 0.3);">Combat Matrix</div>
+                        <h3>Power Scaling (Combined)</h3>
+                        <div class="stat-bars">
+                            <div class="s-bar">
+                                <div class="s-info"><span>Physical Strength (Rem)</span><span>95%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 95%; background: #87ceeb;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Magical Prowess (Ram)</span><span>85%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 85%; background: #ff69b4;"></div>
+                                </div>
+                            </div>
+                            <div class="s-bar">
+                                <div class="s-info"><span>Mental Stability (Oni Form)</span><span>30%</span></div>
+                                <div class="s-track">
+                                    <div class="s-fill" style="width: 30%; background: #ff4d4d;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Character Arc Evolution (Full Width) -->
+                    <div class="bento-card bento-full development-journey-card">
+                        <div class="card-badge" style="background: rgba(135, 206, 235, 0.15); color: #87ceeb; border-color: rgba(135, 206, 235, 0.3);">Character Arc Evolution</div>
+                        <h3>Breaking the Chains of the Past</h3>
+                        <p>Rem's arc is about finding a reason to live for herself, sparked by Subaru's forgiveness. Ram's arc is about accepting her limitations and redefining her strength without her horn.</p>
+
+                        <div class="development-metrics">
+                            <div class="dev-chart">
+                                <h4>Mansion Arc (The Suspicion)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Paranoia (Rem)</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #5f27cd;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Self-Hatred</span><span>90%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 90%; background: #ee5253;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>From Zero (The Devotion)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Loyalty (Rem)</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #10ac84;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Acceptance</span><span>85%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 85%; background: #87ceeb;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dev-chart">
+                                <h4>Sanctuary (The Resolution)</h4>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Defiance (Ram)</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #ff69b4;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Independence</span><span>80%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 80%; background: #ff9f43;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Writing Analysis & Ultimate State -->
+                    <div class="bento-card bento-7 glass-card writing-card">
+                        <div class="card-badge" style="background: rgba(255, 105, 180, 0.15); color: #ff69b4; border-color: rgba(255, 105, 180, 0.3);">Narrative Symbolism</div>
+                        <h3>The Red and Blue Demons</h3>
+                        <p>Rooted in the Japanese folklore of "The Red Oni Who Cried," Ram represents the sacrifice made to protect the other, while Rem represents the guilt of the one left unharmed. Nagatsuki masterfully uses this trope to create a deeply psychological thriller about <span class="highlight" style="color: #ff69b4;">Self-Forgiveness</span>.</p>
+                    </div>
+
+                    <div class="bento-card bento-5 transformation-card">
+                        <div class="card-badge" style="background: rgba(135, 206, 235, 0.15); color: #87ceeb; border-color: rgba(135, 206, 235, 0.3);">Ultimate State</div>
+                        <h3>Oni Bloodline</h3>
+                        <p>When Rem taps into her single horn, she enters a berserker state of immense physical power, drawing in mana from the atmosphere but losing her rational mind to demonic instinct.</p>
+                    </div>
+
+                    <!-- Row 4: Bonds & Quotes -->
+                    <div class="bento-card bento-6 bond-card">
+                        <h3>Anchors of Sanity</h3>
+                        <p>Rem becomes Subaru's emotional anchor when his mind shatters. Conversely, Ram's sharp, unforgiving wit keeps Subaru grounded and prevents him from wallowing in self-pity.</p>
+                        <div class="bond-icons">
+                            <img src="images/subaru.png" alt="Subaru" class="bond-img" title="Subaru">
+                            <img src="images/Emilia.png" alt="Emilia" class="bond-img" title="Emilia">
+                        </div>
+                    </div>
+
+                    <div class="bento-card bento-6 quote-card char-quote"
+                        style="background: linear-gradient(135deg, #1b6894, #661f43);">
+                        <blockquote style="color: #fff;">"No matter what painful things happen, even when it looks like you'll lose... when no one else in the world believes in you... Rem believes in you."</blockquote>
+                        <div class="quote-author" style="color: rgba(255,255,255,0.7);">- Rem</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab 4: Specific Episode Analysis Content -->
+        <div id="tab-episode" class="tab-content">
+                <!-- Episode Hero -->
+                <section class="ep-analysis-hero">
+                    <!-- Premium Return Button -->
+                    <button class="global-return-btn"
+                        onclick="document.querySelector('.nav-item[data-tab=\'analysis\']').click(); document.getElementById('tab-analysis').scrollIntoView({behavior: 'smooth'});">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+
+                    <div class="hero-bg"
+                        style="background-image: url('images/was-episode-1-a-good-introduction-to-the-series-v0-blbqbzzmf7jb1.webp'); filter: brightness(0.5);">
+                    </div>
+                    <div class="hero-gradient"></div>
+
+                    <div class="ep-hero-content">
+                        <span class="ep-hero-number">EPISODE 01</span>
+                        <h1 class="ep-hero-title">I'm Luffy! The Man Who Will Become the Pirate King!</h1>
+                        <div class="ep-hero-meta">
+                            <div class="stat-badge imdb">
+                                <span class="imdb-logo">IMDb</span>
+                                <span>8.2</span>
+                            </div>
+                            <div class="stat-badge">Aired: Oct 20, 1999</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Deep Analysis Matrix (Bento Layout) -->
+                <section class="deep-analysis-matrix">
+                    <h2 class="section-heading" style="justify-content: center; margin-bottom: 40px; font-size: 42px;">
+                        The
+                        Core Matrix</h2>
+
+                    <div class="analysis-bento">
+
+                        <!-- Row 1: Metrics Dashboard (Full Width) -->
+                        <div class="bento-card bento-full metrics-dashboard">
+                            <div class="metrics-dashboard-inner">
+                                <div class="metrics-grid">
+                                    <div class="metric-circle-box">
+                                        <svg viewBox="0 0 36 36" class="circular-chart yellow">
+                                            <path class="circle-bg"
+                                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <path class="circle" stroke-dasharray="90, 100"
+                                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <text x="18" y="20.35" class="percentage">90%</text>
+                                        </svg>
+                                        <h4>Pacing</h4>
+                                    </div>
+                                    <div class="metric-circle-box">
+                                        <svg viewBox="0 0 36 36" class="circular-chart blue">
+                                            <path class="circle-bg"
+                                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <path class="circle" stroke-dasharray="85, 100"
+                                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <text x="18" y="20.35" class="percentage">85%</text>
+                                        </svg>
+                                        <h4>Impact</h4>
+                                    </div>
+                                </div>
+
+                                <div class="bar-chart-container">
+                                    <h3>Character Screen Time</h3>
+                                    <div class="bar-row">
+                                        <span class="bar-label">Luffy</span>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width: 65%; background: var(--accent-color);">
+                                            </div>
+                                        </div>
+                                        <span class="bar-value">65%</span>
+                                    </div>
+                                    <div class="bar-row">
+                                        <span class="bar-label">Koby</span>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width: 45%; background: #00a6ff;"></div>
+                                        </div>
+                                        <span class="bar-value">45%</span>
+                                    </div>
+                                    <div class="bar-row">
+                                        <span class="bar-label">Alvida</span>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width: 30%; background: #ff4757;"></div>
+                                        </div>
+                                        <span class="bar-value">30%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Philosophy (Left) & Barrel Symbolism (Right) -->
+                        <div class="bento-card bento-7 philosophy-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--accent-color)"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21h6" />
+                                    <path d="M12 2v2" />
+                                    <path d="M5 6.5l1.5 1.5" />
+                                    <path d="M17.5 8l1.5-1.5" />
+                                    <path d="M2 12h2" />
+                                    <path d="M20 12h2" />
+                                    <path d="M5 17.5l1.5-1.5" />
+                                    <path d="M17.5 16l1.5 1.5" />
+                                    <path
+                                        d="M9 16.5c-2.4-1.2-4-3.7-4-6.5 0-3.9 3.1-7 7-7s7 3.1 7 7c0 2.8-1.6 5.3-4 6.5v1.5a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-1.5z" />
+                                </svg>
+                            </div>
+                            <h3>The Philosophy of Absolute Freedom</h3>
+                            <p>Oda's core thesis is established immediately: <span class="highlight">Freedom vs.
+                                    Oppression</span>. Alvida demands conformity and fear. Koby is paralyzed by anxiety.
+                                Luffy's explosive entry physically symbolizes uncontrollable freedom bursting into a
+                                rigid
+                                world.</p>
+                        </div>
+
+                        <div class="bento-card bento-5 barrel-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--accent-color)"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                    <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+                                    <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+                                </svg>
+                            </div>
+                            <h3>The Barrel Rebirth</h3>
+                            <p>A sealed container on the sea is a classic literary motif for rebirth. By erupting from
+                                it,
+                                Oda visually states that Luffy cannot be contained by traditional borders.</p>
+                        </div>
+
+                        <!-- Row 3: Huge Cinematic Quote (Full Width) -->
+                        <div class="bento-card bento-full quote-card">
+                            <blockquote>"If I die fighting for it, that's fine. I'm going to be the Pirate King!"
+                            </blockquote>
+                            <div class="quote-author">- Monkey D. Luffy, initiating the theme of Inherited Will.</div>
+                        </div>
+
+                        <!-- Row 4: Direction (Left) & Koby Foil (Right) -->
+                        <div class="bento-card bento-6 visual-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--accent-color)"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="23 7 16 12 23 17 23 7" />
+                                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                                </svg>
+                            </div>
+                            <h3>Visual Direction & Framing</h3>
+                            <p>The cinematography uses <span class="highlight">Low-Angle Shots</span> to give Alvida a
+                                false
+                                sense of grandiosity. When Luffy defeats her, a <span class="highlight">Wide Shot</span>
+                                reveals how insignificant she is compared to the vast sea behind Luffy.</p>
+                        </div>
+
+                        <div class="bento-card bento-6 koby-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--accent-color)"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </div>
+                            <h3>The Koby Foil</h3>
+                            <p>Koby is the <span class="highlight">Audience Surrogate</span>. Bound by realistic fears,
+                                his
+                                interactions with Luffy are psychological interventions. Physical liberation is proven
+                                meaningless without mental liberation.</p>
+                        </div>
+
+                    </div>
+                </section>
+        </div>
+
+        <!-- Tab: Character Analysis Content -->
+        <div id="tab-character-analysis" class="tab-content">
+                <section class="char-analysis-hero">
+                    <!-- Premium Return Button -->
+                    <button class="global-return-btn"
+                        onclick="document.querySelector('.nav-item[data-tab=\'characters\']').click(); window.scrollTo(0,0);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+
+                    <div class="char-hero-bg" style="background-image: url('images/one piece header.jpg');"></div>
+                    <div class="char-hero-overlay"></div>
+
+                    <div class="char-hero-content">
+                        <div class="char-image-container">
+                            <img src="images/luffy.png" alt="Luffy" class="char-main-img floating-char">
+                            <div class="char-glow"></div>
+                        </div>
+                        <div class="char-details">
+
+                            <h1 class="char-name-title">Monkey D. <span class="highlight">Luffy</span></h1>
+                            <div class="char-stats-summary">
+                                <div class="mini-stat">
+                                    <span class="val">3.0B</span>
+                                    <span class="lbl">Bounty</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="val">Haki</span>
+                                    <span class="lbl">Mastery</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="val">Gear 5</span>
+                                    <span class="lbl">Ultimate</span>
+                                </div>
+                            </div>
+                            <p class="char-bio">
+                                Luffy is a pirate who's the main protagonist of One Piece. He gained the properties of
+                                rubber after eating the Gomu Gomu no Mi. His ultimate dream is to find the One Piece and
+                                become the King of the Pirates.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Deep Psychological Analysis -->
+                <section class="char-deep-analysis">
+                    <div class="analysis-bento">
+                        <!-- Row 1: Core Traits & Power Scaling -->
+                        <div class="bento-card bento-7 glass-card trait-card">
+                            <div class="card-badge">Psychological Core</div>
+                            <h3>The Will of D.</h3>
+                            <p>Luffy's psychological core is built on <span class="highlight">Absolute Freedom</span>.
+                                Unlike other pirates who seek wealth or power, Luffy seeks the freedom to do whatever he
+                                wants and ensures his friends have the same. His "stupidity" is often a filter,
+                                stripping away complexity to see the raw emotional truth of any situation.</p>
+                            <div class="trait-tags">
+                                <span class="t-tag">Unwavering</span>
+                                <span class="t-tag">Intuitive</span>
+                                <span class="t-tag">Indomitable</span>
+                            </div>
+                        </div>
+
+                        <div class="bento-card bento-5 glass-card radar-card">
+                            <div class="card-badge">Combat Matrix</div>
+                            <h3>Power Scaling</h3>
+                            <div class="stat-bars">
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Strength</span><span>98%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 98%; background: #ff4d4d;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Agility</span><span>95%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 95%; background: #4d94ff;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Willpower</span><span>100%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 100%; background: #ffd700;"></div>
+                                    </div>
+                                </div>
+                                <div class="s-bar">
+                                    <div class="s-info"><span>Intelligence</span><span>20%</span></div>
+                                    <div class="s-track">
+                                        <div class="s-fill" style="width: 20%; background: #a6a6a6;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Character Writing & Development (Full Width) -->
+                        <div class="bento-card bento-full development-journey-card">
+                            <div class="card-badge">Character Arc Evolution</div>
+                            <h3>The Journey of a King</h3>
+                            <p>Luffy's development is unique because he is a <span class="highlight">Static
+                                    Protagonist</span> who changes the world around him rather than the world changing
+                                him. However, his maturity and understanding of leadership have evolved significantly
+                                through key losses.</p>
+
+                            <div class="development-metrics">
+                                <div class="dev-chart">
+                                    <h4>East Blue (The Dreamer)</h4>
+                                    <div class="s-bar">
+                                        <div class="s-info"><span>Conviction</span><span>100%</span></div>
+                                        <div class="s-track">
+                                            <div class="s-fill" style="width: 100%; background: #ff9f43;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="s-bar">
+                                        <div class="s-info"><span>Responsibility</span><span>30%</span></div>
+                                        <div class="s-track">
+                                            <div class="s-fill" style="width: 30%; background: #ee5253;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dev-chart">
+                                    <h4>Marineford (The Reckoning)</h4>
+                                    <div class="s-bar">
+                                        <div class="s-info"><span>Willpower</span><span>100%</span></div>
+                                        <div class="s-track">
+                                            <div class="s-fill" style="width: 100%; background: #5f27cd;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="s-bar">
+                                        <div class="s-info"><span>Reality Check</span><span>95%</span></div>
+                                        <div class="s-track">
+                                            <div class="s-fill" style="width: 95%; background: #341f97;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="dev-chart">
+                                    <h4>Wano (The Liberator)</h4>
+                                    <div class="s-bar">
+                                        <div class="s-info"><span>Leadership</span><span>98%</span></div>
+                                        <div class="s-track">
+                                            <div class="s-fill" style="width: 98%; background: #10ac84;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="s-bar">
+                                        <div class="s-info"><span>Haki Mastery</span><span>95%</span></div>
+                                        <div class="s-track">
+                                            <div class="s-fill" style="width: 95%; background: #222f3e;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Writing Analysis & Gear 5 -->
+                        <div class="bento-card bento-7 glass-card writing-card">
+                            <div class="card-badge">Writing Analysis</div>
+                            <h3>Symbolism of the Straw Hat</h3>
+                            <p>The Straw Hat represents <span class="highlight">Inherited Will</span>. Oda uses Luffy
+                                not just as a character, but as a force of nature. His writing follows the "Hero's
+                                Journey" but subverts it by making the protagonist's growth internal and psychological
+                                rather than just power-based.</p>
+                        </div>
+
+                        <div class="bento-card bento-5 transformation-card">
+                            <div class="card-badge">Ultimate State</div>
+                            <h3>The Sun God</h3>
+                            <p>Gear 5 is the ultimate manifestation of Luffy's soul. It represents <span
+                                    class="highlight">Pure Imagination</span> and the freedom to laugh in the face of
+                                despair. (Animations removed as requested).</p>
+                        </div>
+
+                        <!-- Row 3: Inherited Will & Bonds -->
+                        <div class="bento-card bento-6 bond-card">
+                            <h3>Inherited Will</h3>
+                            <p>Luffy carries the straw hat not as a mere accessory, but as a promise to Shanks and a
+                                legacy from Roger. His journey is the culmination of centuries of waiting for the one
+                                who will bring the "Dawn of the World."</p>
+                            <div class="bond-icons">
+                                <img src="images/shanks.png" alt="Shanks" class="bond-img" title="Shanks">
+                                <img src="images/zoro.png" alt="Zoro" class="bond-img" title="Zoro">
+                                <img src="images/sanji.png" alt="Sanji" class="bond-img" title="Sanji">
+                            </div>
+                        </div>
+
+                        <div class="bento-card bento-6 quote-card char-quote">
+                            <blockquote>"I don't want to conquer anything. I just think the guy with the most freedom in
+                                this whole ocean... is the Pirate King!"</blockquote>
+                            <div class="quote-author">- Monkey D. Luffy</div>
+                        </div>
+                    </div>
+                </section>
+        </div>
+
+        <!-- ====== MAINTENANCE POPUP OVERLAY ====== -->
+        <div id="maintenance-overlay" class="maintenance-overlay" style="display:none;">
+            <div class="maintenance-modal">
+                <div class="maintenance-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+                <h2 class="maintenance-title">Under Maintenance</h2>
+                <p class="maintenance-desc">This section is currently unavailable. We are working to improve it and it will return soon!</p>
+                <div class="maintenance-progress">
+                    <div class="maintenance-progress-bar"></div>
+                </div>
+                <button class="maintenance-close-btn" id="maintenance-close-btn">Okay, Got It</button>
+            </div>
+        </div>
+
+        <!-- ====== رواياتي TAB CONTENT ====== -->
+        <div id="tab-riwayati" class="tab-content">
+            <section class="riwayati-novels-section" style="padding-top: 40px;">
+                <h2 class="riwayati-section-heading">رواياتي المنشورة</h2>
+                <div class="riwayati-novels-grid">
+                    <!-- Novel Card: كسوف زوريون -->
+                    <div class="riwayati-novel-card" id="novel-card-1" onclick="switchTab('riwayati-chapters'); window.scrollTo(0,0);">
+                        <div class="riwayati-novel-cover-wrapper">
+                            <img src="images/COVER.png" alt="كسوف زوريون" class="riwayati-novel-cover">
+                            <div class="riwayati-novel-cover-shine"></div>
+                            <div class="riwayati-novel-cover-overlay">
+                                <button class="riwayati-read-btn">اقرأ الآن</button>
+                            </div>
+                        </div>
+                        <div class="riwayati-novel-info">
+                            <h3 class="riwayati-novel-title">كسوف زوريون</h3>
+                            <div class="riwayati-novel-meta">
+                                <span class="riwayati-meta-tag">فانتازيا</span>
+                                <span class="riwayati-meta-tag">أكشن</span>
+                                <span class="riwayati-meta-tag">مغامرة</span>
+                            </div>
+                            <p class="riwayati-novel-author">بقلم: LOKI_FAN</p>
+                            <div class="riwayati-novel-chapters-count">
+                                <span>20 فصلاً</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ====== CHAPTERS TAB CONTENT ====== -->
+        <div id="tab-riwayati-chapters" class="tab-content">
+            <!-- Hero -->
+            <section class="chapters-hero">
+                <button class="global-return-btn" onclick="switchTab('riwayati'); window.scrollTo(0,0);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <div class="chapters-hero-bg">
+                    <img src="images/COVER.png" alt="كسوف زوريون" class="chapters-hero-cover-img">
+                    <div class="chapters-hero-overlay"></div>
+                </div>
+                <div class="chapters-hero-content">
+                    <img src="images/COVER.png" alt="كسوف زوريون" class="chapters-poster">
+                    <div class="chapters-details">
+                        <span class="chapters-series-badge">رواية عربية</span>
+                        <h1 class="chapters-title">كسوف زوريون</h1>
+                        <p class="chapters-author">بقلم: LOKI_FAN</p>
+                        <div class="chapters-stats">
+                            <div class="chapters-stat-badge">20 فصلاً</div>
+                            <div class="chapters-stat-badge">فانتازيا</div>
+                            <div class="chapters-stat-badge">أكشن</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapters Groups -->
+            <section class="chapters-groups-section">
+                <h2 class="chapters-section-heading">قائمة الفصول</h2>
+                <div class="chapters-groups-grid">
+
+                    <!-- Group 1 -->
+                    <div class="chapter-group-card" id="chg-1" data-pdf="pdfs/1-3.pdf">
+                        <div class="chg-header">
+                            <div class="chg-info">
+                                <span class="chg-label">الجزء الأول</span>
+                                <h3 class="chg-title">الفصل 1 إلى الفصل 3</h3>
+                            </div>
+                        </div>
+                        <button class="chg-read-btn">ابدأ القراءة</button>
+                    </div>
+
+                    <!-- Group 2 -->
+                    <div class="chapter-group-card" id="chg-2" data-pdf="pdfs/4-6.pdf">
+                        <div class="chg-header">
+                            <div class="chg-info">
+                                <span class="chg-label">الجزء الثاني</span>
+                                <h3 class="chg-title">الفصل 4 إلى الفصل 6</h3>
+                            </div>
+                        </div>
+                        <button class="chg-read-btn">ابدأ القراءة</button>
+                    </div>
+
+                    <!-- Group 3 -->
+                    <div class="chapter-group-card" id="chg-3" data-pdf="pdfs/7-9.pdf">
+                        <div class="chg-header">
+                            <div class="chg-info">
+                                <span class="chg-label">الجزء الثالث</span>
+                                <h3 class="chg-title">الفصل 7 إلى الفصل 9</h3>
+                            </div>
+                        </div>
+                        <button class="chg-read-btn">ابدأ القراءة</button>
+                    </div>
+
+                    <!-- Group 4 -->
+                    <div class="chapter-group-card" id="chg-4" data-pdf="pdfs/10-11.pdf">
+                        <div class="chg-header">
+                            <div class="chg-info">
+                                <span class="chg-label">الجزء الرابع</span>
+                                <h3 class="chg-title">الفصل 10 إلى الفصل 11</h3>
+                            </div>
+                        </div>
+                        <button class="chg-read-btn">ابدأ القراءة</button>
+                    </div>
+
+                    <!-- Group 5 -->
+                    <div class="chapter-group-card" id="chg-5" data-pdf="pdfs/12-13.pdf">
+                        <div class="chg-header">
+                            <div class="chg-info">
+                                <span class="chg-label">الجزء الخامس</span>
+                                <h3 class="chg-title">الفصل 12 إلى الفصل 13</h3>
+                            </div>
+                        </div>
+                        <button class="chg-read-btn">ابدأ القراءة</button>
+                    </div>
+
+                    <!-- Group 6 -->
+                    <div class="chapter-group-card" id="chg-6" data-pdf="pdfs/14-15.pdf">
+                        <div class="chg-header">
+                            <div class="chg-info">
+                                <span class="chg-label">الجزء السادس</span>
+                                <h3 class="chg-title">الفصل 14 إلى الفصل 15</h3>
+                            </div>
+                        </div>
+                        <button class="chg-read-btn">ابدأ القراءة</button>
+                    </div>
+
+                    <!-- Group 7 -->
+                    <div class="chapter-group-card" id="chg-7" data-pdf="pdfs/16-17.pdf">
+                        <div class="chg-header">
+                            <div class="chg-info">
+                                <span class="chg-label">الجزء السابع</span>
+                                <h3 class="chg-title">الفصل 16 إلى الفصل 17</h3>
+                            </div>
+                        </div>
+                        <button class="chg-read-btn">ابدأ القراءة</button>
+                    </div>
+
+                    <!-- Group 8 -->
+                    <div class="chapter-group-card" id="chg-8" data-pdf="pdfs/18-19.pdf">
+                        <div class="chg-header">
+                            <div class="chg-info">
+                                <span class="chg-label">الجزء الثامن</span>
+                                <h3 class="chg-title">الفصل 18 إلى الفصل 19</h3>
+                            </div>
+                        </div>
+                        <button class="chg-read-btn">ابدأ القراءة</button>
+                    </div>
+
+                    <!-- Group 9 -->
+                    <div class="chapter-group-card" id="chg-9" data-pdf="pdfs/20.pdf">
+                        <div class="chg-header">
+                            <div class="chg-info">
+                                <span class="chg-label">الجزء التاسع</span>
+                                <h3 class="chg-title">الفصل 20</h3>
+                            </div>
+                        </div>
+                        <button class="chg-read-btn">ابدأ القراءة</button>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="copyright-section">
+                <h2>LOKI_FANS</h2>
+                <p>&copy; 2026 All Rights Reserved.</p>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-btn discord" aria-label="Discord">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36">
+                        <path fill="currentColor"
+                            d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a67.55,67.55,0,0,1-10.87,5.19,77.7,77.7,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.31,60,73.31,53s5-12.74,11.43-12.74S96.3,46,96.19,53,91.08,65.69,84.69,65.69Z" />
+                    </svg>
+                </a>
+                <a href="#" class="social-btn x-twitter" aria-label="X">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227">
+                        <path fill="currentColor"
+                            d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
+                    </svg>
+                </a>
+                <a href="#" class="social-btn tiktok" aria-label="TikTok">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2859 3333">
+                        <path fill="currentColor"
+                            d="M1436 0H2081C2081 0 2081 0 2081 0C2081 334 2252 645 2505 848C2611 933 2732 999 2859 1045V1684C2684 1632 2516 1546 2374 1432C2266 1346 2167 1248 2081 1141V2336C2081 2886 1634 3333 1083 3333C533 3333 86 2886 86 2336C86 1785 533 1339 1083 1339C1149 1339 1213 1345 1276 1358V1958C1214 1937 1149 1925 1083 1925C856 1925 672 2109 672 2336C672 2562 856 2746 1083 2746C1309 2746 1493 2562 1493 2336V0H1436Z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Beautiful Modern PDF Reader Modal -->
+    <div id="pdf-reader-modal" class="pdf-modal">
+        <div class="pdf-modal-backdrop"></div>
+        <div class="pdf-modal-container">
+            <div class="pdf-modal-header">
+                <button class="pdf-modal-close" id="pdf-reader-close" aria-label="إغلاق">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="pdf-modal-title-wrapper">
+                    <span class="pdf-modal-subtitle">رواياتي: كسوف زوريون</span>
+                    <h3 class="pdf-modal-title" id="pdf-reader-title">جاري التحميل...</h3>
+                </div>
+            </div>
+            <div class="pdf-modal-body" id="pdf-modal-body">
+                <iframe id="pdf-reader-frame" src="" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
